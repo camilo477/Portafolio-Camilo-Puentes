@@ -11,6 +11,7 @@ Desde una sesión SSH en la Raspberry, una vez instalado el comando:
 ```bash
 pullportafolio
 pullportafolio --status
+pullportafolio --visitas
 ```
 
 También puedes compilar y publicar desde el PC:

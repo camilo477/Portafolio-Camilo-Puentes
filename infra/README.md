@@ -122,3 +122,35 @@ La integración continua comprueba el sitio; no despliega en la Raspberry.
 
 Referencias: [reglas de configuración](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/)
 y [DNS de Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/dns/).
+
+## Consultar las visitas
+
+Una vez publicada esta configuración, ejecuta en la Raspberry con una cuenta
+que pueda leer los registros de Nginx:
+
+```bash
+pullportafolio --visitas
+```
+
+El informe muestra una fila por día, según el reloj local del servidor. Cada
+carga o recarga de una portada o ficha cuenta como página vista. La primera
+carga del día desde un navegador cuenta también como navegador estimado. Una
+cookie propia, `portfolio_day`, guarda solo la fecha, igual para todos, y
+caduca a las 24 horas. Cambiar de idioma o de proyecto conserva esa marca.
+Abrir varias pestañas a la vez en la primera visita, bloquear o borrar la
+cookie, o usar otro dispositivo puede contar de nuevo a la misma persona.
+
+El registro de acceso de este sitio guarda únicamente la fecha y la categoría
+`primera` o `repetida`. La medición funciona sin JavaScript. Solo cuenta
+navegaciones identificadas como documentos que llegan a Nginx. Omite descargas,
+precargas y solicitudes con Do Not Track o Global Privacy Control activados.
+Un navegador automatizado también puede contar.
+
+El informe lee `/var/log/nginx/portfolio-visits.log` y sus rotaciones numéricas,
+incluidas las comprimidas. El historial comienza al activar la configuración y
+abarca los registros conservados por la política de rotación del servidor.
+Si publicaste por SSH desde el PC, puedes ejecutar `python3 visitas.py` desde el
+directorio de herramientas de esa versión en `/var/www/portfolio/.deployment/`.
+
+La prueba de integración se ejecuta desde la raíz con `make build` y
+`bash infra/tests/visitas.sh`. Utiliza Docker, curl y Python 3 en el equipo local.

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+repo=${PORTFOLIO_REPO_DIR:-"$HOME/portafolio"}
 case ${1:-} in
+  --visitas)
+    exec python3 "$repo/infra/raspberry/visitas.py"
+    ;;
   --status)
     printf 'Versión publicada: %s\n' "$(basename "$(readlink -e /var/www/portfolio/current)")"
     curl --fail --silent --show-error --max-time 5 -o /dev/null \
@@ -11,14 +15,14 @@ case ${1:-} in
     ;;
   --help|-h)
     printf '%s\n' 'pullportafolio           Descargar, compilar y publicar desde la Raspberry' \
-      'pullportafolio --status  Ver la versión publicada y comprobar Nginx'
+      'pullportafolio --status  Ver la versión publicada y comprobar Nginx' \
+      'pullportafolio --visitas Ver navegadores estimados y páginas vistas por día'
     exit 0
     ;;
   '') ;;
   *) echo 'Opción desconocida. Usa pullportafolio --help.' >&2; exit 1 ;;
 esac
 
-repo=${PORTFOLIO_REPO_DIR:-"$HOME/portafolio"}
 [[ -d "$repo/.git" ]] || { echo "No existe el repositorio en $repo." >&2; exit 1; }
 exec 8>"$repo/.git/portfolio-update.lock"
 flock -n 8 || { echo 'Ya hay una actualización en curso.' >&2; exit 1; }
