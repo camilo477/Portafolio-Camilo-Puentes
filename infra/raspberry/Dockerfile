@@ -9,7 +9,7 @@ COPY package.json package-lock.json ./
 COPY web/package.json ./web/package.json
 RUN npm ci --no-audit --no-fund
 
-COPY .prettierrc.json ./
+COPY .prettierrc.json .prettierignore ./
 COPY .github ./.github
 COPY web ./web
 RUN npm run lint && npm run check && npm run build

@@ -2,6 +2,7 @@
 !package.json
 !package-lock.json
 !.prettierrc.json
+!.prettierignore
 !.github/
 !.github/workflows/
 !.github/workflows/frontend.yml
