@@ -21,7 +21,7 @@ const { lang } = Astro.props;
   .miga {
     display: block;
     position: relative;
-    width: 8rem;
+    width: 7.5rem;
     margin: 1rem auto;
     line-height: 0;
     -webkit-tap-highlight-color: transparent;
@@ -45,7 +45,11 @@ const { lang } = Astro.props;
     .miga {
       --margin-width: calc((100vw - 1120px) / 2);
       position: fixed;
-      width: min(16.4rem, calc(var(--margin-width) - 1rem), calc(50vh - 12rem));
+      width: min(
+        15.25rem,
+        calc(var(--margin-width) - 1rem),
+        calc(50vh - 12rem)
+      );
       left: calc(var(--margin-width) / 2);
       bottom: calc(var(--bar-height) + 0.75rem);
       transform: translateX(-50%);
@@ -66,6 +70,9 @@ const { lang } = Astro.props;
     const sync = () =>
       miga.setMotion(document.documentElement.dataset.motion !== 'off');
     window.addEventListener('portfolio:motionchange', sync);
+    window.addEventListener('portfolio:commandtyping', (event) => {
+      miga.typeText((event as CustomEvent<string>).detail);
+    });
     sync();
   }
 </script>

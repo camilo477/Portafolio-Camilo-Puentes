@@ -36,6 +36,11 @@ export function initializeCommands() {
   function show(command: string, animate: boolean) {
     cancelAnimationFrame(typingFrame);
     targetCommand = command;
+    const reportTyping = (text: string) =>
+      window.dispatchEvent(
+        new CustomEvent('portfolio:commandtyping', { detail: text }),
+      );
+    reportTyping('');
     if (
       !animate ||
       reducedMotion.matches ||
@@ -45,13 +50,16 @@ export function initializeCommands() {
       return;
     }
     const start = performance.now();
+    let written = 0;
     // A fixed total duration prevents longer paths from delaying navigation.
     const type = (now: number) => {
       const progress = Math.min((now - start) / 180, 1);
-      output.textContent = command.slice(
-        0,
-        Math.max(1, Math.ceil(progress * command.length)),
-      );
+      const end = Math.max(1, Math.ceil(progress * command.length));
+      if (end > written) {
+        output.textContent = command.slice(0, end);
+        reportTyping(command.slice(written, end));
+        written = end;
+      }
       if (progress < 1) typingFrame = requestAnimationFrame(type);
     };
     typingFrame = requestAnimationFrame(type);

@@ -11,12 +11,8 @@ test('Miga reacts to physical keys, petting, idle time and the motion setting', 
   const scene = page.locator('[data-miga]');
   const svg = scene.locator(':scope > svg');
   await expect(svg).toHaveAttribute('data-pose', 'awake');
-  const face = scene.locator('[data-part="face-tiles"]');
+  const face = scene.locator('[data-part="live"]');
   await expect(face).toHaveAttribute('visibility', 'visible');
-  await expect(face.locator('image')).toHaveAttribute(
-    'href',
-    /miga-head.*\.webp/,
-  );
   if (isMobile) await cat.tap();
   else {
     await cat.focus();
@@ -25,7 +21,7 @@ test('Miga reacts to physical keys, petting, idle time and the motion setting', 
   await expect(svg).toHaveAttribute('data-pose', 'petted');
   await page.clock.fastForward(1200);
   const key = scene.locator('[data-key="KeyA"]');
-  const paw = scene.locator('[data-part="arm-1"] [data-part="paw"]');
+  const paw = scene.locator('[data-part="pad-1"] [data-part="paw"]');
   const rest = await paw.getAttribute('transform');
   await page.keyboard.down('a');
   await expect(key).toHaveAttribute('fill', '#829294');
@@ -72,7 +68,7 @@ test('Miga fits between the professional links and command bar or goes inline', 
     expect(bounds.y + bounds.height).toBeLessThan(
       (await page.locator('.command-bar').boundingBox())!.y,
     );
-    const pad = scene.locator('[data-part="arm-0"] [data-part="paw"]');
+    const pad = scene.locator('[data-part="pad-0"] [data-part="paw"]');
     await page.mouse.move(400, 400);
     await page.mouse.click(400, 400);
     await expect
@@ -84,6 +80,27 @@ test('Miga fits between the professional links and command bar or goes inline', 
         ),
       )
       .toBeLessThan(55);
+    // Drive the peripheral against each horizontal stop in the live scene.
+    await page.mouse.move(1300, 400);
+    const mouse = scene.locator('[data-part="mouse"]');
+    for (const [pointerX, stop] of [
+      [1701, -12],
+      [800, 12],
+    ]) {
+      await page.mouse.move(pointerX, 400);
+      await expect
+        .poll(async () => {
+          const offset = await mouse.evaluate(
+            (el) =>
+              (el as SVGGraphicsElement).transform.baseVal.getItem(0).matrix.e,
+          );
+          return Math.abs(offset - stop);
+        })
+        .toBeLessThan(0.1);
+      const rect = (await mouse.boundingBox())!;
+      expect(rect.x).toBeGreaterThan(bounds.x + 2);
+      expect(rect.x + rect.width).toBeLessThan(bounds.x + bounds.width - 2);
+    }
     await page.mouse.wheel(0, 80);
     await expect(
       scene.locator('[data-part="mouse-wheel"]'),
@@ -94,13 +111,15 @@ test('Miga fits between the professional links and command bar or goes inline', 
 test('browser artwork matches the desktop painter at rest and looking toward the pointer', async ({
   page,
 }) => {
-  // The references are drawn by CatArt.draw, independently of the browser SVG and atlas.
+  // CatArt.draw produces the reference frames independently of the browser renderer.
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/es/');
   await page.addStyleTag({
     content:
-      '[data-miga]{width:350px!important;left:400px!important;background:white} [data-miga]>svg{filter:none!important}',
+      '[data-miga]{width:372px!important;left:400px!important;background:white} [data-miga]>svg{filter:none!important}',
   });
   const pet = page.locator('[data-miga]');
   expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
@@ -108,8 +127,11 @@ test('browser artwork matches the desktop painter at rest and looking toward the
     { threshold: 0.15, maxDiffPixelRatio: 0.005 },
   );
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const tiles = pet.locator('[data-part="face-tiles"]');
-  await expect(tiles).toHaveAttribute('visibility', 'visible');
+  await page.clock.runFor(40);
+  await expect(pet.locator('[data-part="live"]')).toHaveAttribute(
+    'visibility',
+    'visible',
+  );
   // Use touch movement to isolate gaze from simultaneous mouse and shoulder motion.
   await page.evaluate(() =>
     window.dispatchEvent(
@@ -120,9 +142,89 @@ test('browser artwork matches the desktop painter at rest and looking toward the
       }),
     ),
   );
-  await expect(tiles).toHaveAttribute('viewBox', '832 0 104 92');
+  await page.clock.runFor(560);
   expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
     ['miga', 'miga-native-look.png'],
     { threshold: 0.15, maxDiffPixelRatio: 0.012 },
   );
+});
+
+test('native face wash plays during idle time and yields to the keyboard', async ({
+  page,
+}) => {
+  // The fourth desktop gesture is a wash. Fix the selection and its start time.
+  await page.addInitScript(() => {
+    Math.random = () => 0.35;
+  });
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/es/');
+  await page.addStyleTag({
+    content:
+      '[data-miga]{width:372px!important;left:400px!important;background:white} [data-miga]>svg{filter:none!important}',
+  });
+  const pet = page.locator('[data-miga]'),
+    svg = pet.locator(':scope > svg');
+  await pet.scrollIntoViewIfNeeded();
+  await page.clock.runFor(64);
+  await expect(svg).toHaveAttribute('data-pose', 'awake');
+  await page.clock.fastForward(19000);
+  await page.clock.runFor(2000);
+  await expect(svg).toHaveAttribute('data-action', 'wash');
+  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
+    ['miga', 'miga-native-wash.png'],
+    { threshold: 0.15, maxDiffPixelRatio: 0.006 },
+  );
+  await page.keyboard.down('s');
+  await page.clock.runFor(300);
+  await expect(svg).toHaveAttribute('data-action', '');
+  await expect(svg.locator('[data-key="KeyS"]')).toHaveAttribute(
+    'fill',
+    '#829294',
+  );
+  await page.keyboard.up('s');
+});
+
+test('Miga types along with the command preview and releases its keys on exit', async ({
+  page,
+  isMobile,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+  await page.goto('/es/');
+  const scene = page.locator('[data-miga]');
+  const link = page.locator(
+    '.footer-nav [data-preview-command="ls ~/proyectos"]',
+  );
+  await link.scrollIntoViewIfNeeded();
+  await page.clock.runFor(64);
+  await expect(scene.locator('[data-part="live"]')).toHaveAttribute(
+    'visibility',
+    'visible',
+  );
+  const paws = scene.locator('[data-part="paw"]');
+  const positions = () =>
+    paws.evaluateAll((els) => els.map((el) => el.getAttribute('transform')));
+  const resting = await positions();
+  if (isMobile) await link.focus();
+  else await link.hover();
+  await page.clock.runFor(80);
+  const text = await page.locator('[data-command]').innerText();
+  expect(text.length).toBeLessThan('ls ~/proyectos'.length);
+  expect(text.startsWith('ls')).toBe(true);
+  const down = scene.locator('[data-key][fill="#829294"]');
+  expect(await down.count()).toBeGreaterThan(0);
+  expect(await positions()).not.toEqual(resting);
+  // Exiting mid-command must preserve any key the visitor is physically holding.
+  await page.keyboard.down('l');
+  if (isMobile) await link.blur();
+  else await page.mouse.move(0, 0);
+  await page.clock.runFor(64);
+  await expect(page.locator('[data-command]')).toHaveText('cd ~');
+  await expect(down).toHaveCount(1);
+  await expect(down).toHaveAttribute('data-key', 'KeyL');
+  await page.keyboard.up('l');
+  await page.clock.runFor(160);
+  await expect(down).toHaveCount(0);
 });

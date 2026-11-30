@@ -4,3 +4,5 @@ dist
 package-lock.json
 test-results
 playwright-report
+# Sampled by the desktop animation exporter.
+web/src/vendor/miga/miga-*.json

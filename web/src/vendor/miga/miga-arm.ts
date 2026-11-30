@@ -6,15 +6,14 @@ export function foreleg(
   x: number,
   y: number,
   reach: number,
-  lean: number,
-  breath: number,
+  sx: number,
+  sy: number,
+  rub: number,
 ) {
-  const sx = (side < 0 ? 87 : 119) - 4 * reach - lean;
-  const sy = 115 + 4 * reach + breath;
   const dx = x - sx,
     dy = y - sy;
   const distance = Math.max(1, Math.hypot(dx, dy));
-  const bend = Math.max(4, 12 - distance * 0.09);
+  const bend = Math.max(4, 12 - distance * 0.09) + 11 * rub;
   const cx = (sx + x) / 2 + side * bend;
   const cy = (sy + y) / 2 + Math.min(9, Math.abs(dx) * 0.12);
   const mix = (a: number, b: number, t: number) => a + (b - a) * t;
