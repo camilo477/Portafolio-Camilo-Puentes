@@ -9,8 +9,14 @@ test('Miga reacts to physical keys, petting, idle time and the motion setting', 
   const cat = page.getByRole('button', { name: 'Acariciar a Miga' });
   await cat.scrollIntoViewIfNeeded();
   const scene = page.locator('[data-miga]');
-  const svg = scene.locator('svg');
+  const svg = scene.locator(':scope > svg');
   await expect(svg).toHaveAttribute('data-pose', 'awake');
+  const face = scene.locator('[data-part="face-tiles"]');
+  await expect(face).toHaveAttribute('visibility', 'visible');
+  await expect(face.locator('image')).toHaveAttribute(
+    'href',
+    /miga-head.*\.webp/,
+  );
   if (isMobile) await cat.tap();
   else {
     await cat.focus();
@@ -25,7 +31,7 @@ test('Miga reacts to physical keys, petting, idle time and the motion setting', 
   await expect(key).toHaveAttribute('fill', '#829294');
   await expect(paw).not.toHaveAttribute('transform', rest!);
   await page.keyboard.up('a');
-  await expect(key).toHaveAttribute('fill', '#ccd2ce');
+  await expect(key).toHaveAttribute('fill', 'none');
   await page.clock.fastForward(181000);
   await expect(svg).toHaveAttribute('data-pose', 'asleep');
   await page.keyboard.press('b');
@@ -83,4 +89,40 @@ test('Miga fits between the professional links and command bar or goes inline', 
       scene.locator('[data-part="mouse-wheel"]'),
     ).not.toHaveAttribute('transform', 'translate(0 0)');
   }
+});
+
+test('browser artwork matches the desktop painter at rest and looking toward the pointer', async ({
+  page,
+}) => {
+  // The references are drawn by CatArt.draw, independently of the browser SVG and atlas.
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es/');
+  await page.addStyleTag({
+    content:
+      '[data-miga]{width:350px!important;left:400px!important;background:white} [data-miga]>svg{filter:none!important}',
+  });
+  const pet = page.locator('[data-miga]');
+  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
+    ['miga', 'miga-native-rest.png'],
+    { threshold: 0.15, maxDiffPixelRatio: 0.005 },
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const tiles = pet.locator('[data-part="face-tiles"]');
+  await expect(tiles).toHaveAttribute('visibility', 'visible');
+  // Use touch movement to isolate gaze from simultaneous mouse and shoulder motion.
+  await page.evaluate(() =>
+    window.dispatchEvent(
+      new PointerEvent('pointermove', {
+        clientX: 1350,
+        clientY: 0,
+        pointerType: 'touch',
+      }),
+    ),
+  );
+  await expect(tiles).toHaveAttribute('viewBox', '832 0 104 92');
+  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
+    ['miga', 'miga-native-look.png'],
+    { threshold: 0.15, maxDiffPixelRatio: 0.012 },
+  );
 });

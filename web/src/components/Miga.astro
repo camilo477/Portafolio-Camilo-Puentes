@@ -35,7 +35,7 @@ const { lang } = Astro.props;
     border: 0;
     background: transparent;
   }
-  .miga :global(svg) {
+  .miga > :global(svg) {
     /* Keep the charcoal silhouette readable against the dark page. */
     filter: drop-shadow(0 0 0.8px var(--text-muted));
     width: 100%;
@@ -45,7 +45,7 @@ const { lang } = Astro.props;
     .miga {
       --margin-width: calc((100vw - 1120px) / 2);
       position: fixed;
-      width: min(11.5rem, calc(var(--margin-width) - 1rem), 22vh);
+      width: min(16.4rem, calc(var(--margin-width) - 1rem), calc(50vh - 12rem));
       left: calc(var(--margin-width) / 2);
       bottom: calc(var(--bar-height) + 0.75rem);
       transform: translateX(-50%);

@@ -169,7 +169,9 @@ página, antes del pie, en pantallas estrechas o bajas. Se puede acariciar con
 clic, toque, Enter o Espacio. El control de movimiento del portafolio también
 controla a Miga. Con movimiento reducido o sin JavaScript queda el dibujo estático.
 
-El SVG y el controlador de `web/src/vendor/miga/` se generan desde el proyecto
+La escena, las caras y el controlador de `web/src/vendor/miga/` se generan desde el proyecto
 `camilo477/desktop-pet`. Para actualizarlos, ejecuta su
-`scripts/export_web.py` con la ruta a ese directorio como destino. Los archivos
-se sirven desde el propio portafolio. [Versión integrada de Miga](https://github.com/camilo477/desktop-pet/commit/1272151e00500c4e78f82c5f0d9fd77728202129).
+`scripts/export_web.py` con el Python del entorno de escritorio y la ruta a ese directorio como destino.
+Con `--reference-dir web/tests/miga.spec.ts-snapshots/miga` (ruta del portafolio) también se regeneran
+las referencias dibujadas por Qt que Playwright compara con el navegador en reposo y al girar la cabeza. Los archivos
+se sirven desde el propio portafolio. [Versión integrada de Miga](https://github.com/camilo477/desktop-pet/commit/7b3af7732599d69bc5ac2d2a86c79ef77c06787e).
