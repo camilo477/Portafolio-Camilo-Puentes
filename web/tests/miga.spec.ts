@@ -54,7 +54,7 @@ test('Miga fits between the professional links and command bar or goes inline', 
   const scene = page.locator('[data-miga]');
   await expect(scene).toHaveCSS('position', isMobile ? 'relative' : 'fixed');
   await cat.scrollIntoViewIfNeeded();
-  const bounds = (await cat.boundingBox())!;
+  const bounds = (await scene.boundingBox())!;
   if (isMobile) {
     expect(bounds.y).toBeLessThan(
       (await page.locator('.site-footer').boundingBox())!.y,
@@ -122,10 +122,12 @@ test('browser artwork matches the desktop painter at rest and looking toward the
       '[data-miga]{width:372px!important;left:400px!important;background:white} [data-miga]>svg{filter:none!important}',
   });
   const pet = page.locator('[data-miga]');
-  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
-    ['miga', 'miga-native-rest.png'],
-    { threshold: 0.15, maxDiffPixelRatio: 0.005 },
-  );
+  expect(
+    await pet.locator(':scope > svg').screenshot({ scale: 'css' }),
+  ).toMatchSnapshot(['miga', 'miga-native-rest.png'], {
+    threshold: 0.15,
+    maxDiffPixelRatio: 0.005,
+  });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.runFor(40);
   await expect(pet.locator('[data-part="live"]')).toHaveAttribute(
@@ -143,10 +145,12 @@ test('browser artwork matches the desktop painter at rest and looking toward the
     ),
   );
   await page.clock.runFor(560);
-  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
-    ['miga', 'miga-native-look.png'],
-    { threshold: 0.15, maxDiffPixelRatio: 0.012 },
-  );
+  expect(
+    await pet.locator(':scope > svg').screenshot({ scale: 'css' }),
+  ).toMatchSnapshot(['miga', 'miga-native-look.png'], {
+    threshold: 0.15,
+    maxDiffPixelRatio: 0.012,
+  });
 });
 
 test('native face wash plays during idle time and yields to the keyboard', async ({
@@ -172,10 +176,12 @@ test('native face wash plays during idle time and yields to the keyboard', async
   await page.clock.fastForward(19000);
   await page.clock.runFor(2000);
   await expect(svg).toHaveAttribute('data-action', 'wash');
-  expect(await pet.screenshot({ scale: 'css' })).toMatchSnapshot(
-    ['miga', 'miga-native-wash.png'],
-    { threshold: 0.15, maxDiffPixelRatio: 0.006 },
-  );
+  expect(
+    await pet.locator(':scope > svg').screenshot({ scale: 'css' }),
+  ).toMatchSnapshot(['miga', 'miga-native-wash.png'], {
+    threshold: 0.15,
+    maxDiffPixelRatio: 0.006,
+  });
   await page.keyboard.down('s');
   await page.clock.runFor(300);
   await expect(svg).toHaveAttribute('data-action', '');
@@ -260,4 +266,57 @@ test('Miga types cat cat on hover or focus and can still be petted', async ({
   await cat.blur();
   await page.clock.runFor(32);
   await expect(output).toHaveText('cd ~');
+});
+
+test('Miga has a localized GitHub download underneath the artwork without JavaScript', async ({
+  browser,
+  baseURL,
+  isMobile,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: isMobile
+      ? { width: 390, height: 844 }
+      : { width: 1920, height: 900 },
+  });
+  const releases = 'https://github.com/camilo477/desktop-pet/releases';
+  await page.route(releases, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<title>Releases</title>',
+    }),
+  );
+  try {
+    for (const [lang, label] of [
+      ['es', 'Descargar'],
+      ['en', 'Download'],
+    ]) {
+      await page.goto('/' + lang + '/');
+      const scene = page.locator('[data-miga]');
+      const name = scene.locator('.miga-name');
+      const art = scene.locator(':scope > svg');
+      const link = scene.getByRole('link', {
+        name: label + ' Miga',
+        exact: true,
+      });
+      await expect(name).toHaveText('Miga');
+      await expect(name).toBeVisible();
+      await expect(link).toHaveAttribute('href', releases);
+      await expect(link).toHaveAttribute(
+        'data-preview-command',
+        'xdg-open ' + releases,
+      );
+      await link.scrollIntoViewIfNeeded();
+      const titleBox = (await name.boundingBox())!,
+        artBox = (await art.boundingBox())!,
+        linkBox = (await link.boundingBox())!;
+      expect(titleBox.y + titleBox.height).toBeLessThanOrEqual(artBox.y);
+      expect(artBox.y + artBox.height).toBeLessThanOrEqual(linkBox.y);
+      await link.click();
+      await expect(page).toHaveURL(releases);
+    }
+  } finally {
+    await page.close();
+  }
 });
