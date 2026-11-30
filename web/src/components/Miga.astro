@@ -11,6 +11,7 @@ const { lang } = Astro.props;
   <Fragment set:html={scene} />
   <button
     type="button"
+    data-preview-command="cat cat"
     disabled
     aria-label={lang === 'es' ? 'Acariciar a Miga' : 'Pet Miga'}
     title={lang === 'es' ? 'Acariciar a Miga' : 'Pet Miga'}

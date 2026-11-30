@@ -86,7 +86,7 @@ const inventoryColumns = [
               data-technology-group={id}
               aria-labelledby={`stack-${id}-title`}
             >
-              <summary>
+              <summary data-preview-command={`yq '.${id}' ~/skills/stack.yaml`}>
                 <span id={`stack-${id}-title`}>
                   {t.technologyCategories[id]}
                 </span>

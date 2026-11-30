@@ -45,7 +45,7 @@ También se prepararon `/es/homelab/` y `/en/homelab/`. Experiencia está en
 - El selector ES/EN mantiene la ficha equivalente. Desde un resumen de portada
   mantiene el hash. Sin JS, las fichas, demos y enlaces de regreso siguen funcionando;
   el cambio dinámico del hash del resumen sigue requiriendo JS.
-- Hover y foco muestran comandos en 180 ms; al salir se restaura la ruta actual.
+- Hover y foco muestran comandos en 320–800 ms; al salir se restaura la ruta actual.
   Movimiento reducido omite el tipeo. La franja no ejecuta comandos.
 
 ## Enlaces y evidencia del contenido

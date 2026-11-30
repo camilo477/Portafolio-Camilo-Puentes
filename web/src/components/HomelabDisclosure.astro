@@ -78,7 +78,13 @@ const h = homelabContent[lang];
         <p>{h.scope}</p>
       </div>
     </section>
-    <button class="homelab-close" type="button" data-homelab-close hidden>
+    <button
+      class="homelab-close"
+      type="button"
+      data-preview-command="cd .."
+      data-homelab-close
+      hidden
+    >
       {t.closeHomelab}
     </button>
   </div>

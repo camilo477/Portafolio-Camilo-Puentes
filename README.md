@@ -112,7 +112,7 @@ docs/                    Documentación técnica y verificación de la implement
   `dianimilo`, `nube-camiska`, `convertix` o `portafolio`, e idiomas equivalentes.
 - «Abrir demo» lleva a las URLs reales aprobadas de DianiMilo y Nube Camiska en
   otra pestaña. Convertix es una aplicación de escritorio y enlaza su repositorio.
-- Franja visual: hover/foco, tipeo de 180 ms, cancelación y restauración.
+- Franja visual: hover/foco, tipeo de 320 a 800 ms según la longitud del comando, cancelación y restauración.
 - Temas claro/oscuro, preferencia persistente y esquema inicial del sistema.
 - Movimiento reducido y control adicional para desactivar efectos.
 - Galerías y vídeos preparados; sin archivos se omite la sección multimedia.

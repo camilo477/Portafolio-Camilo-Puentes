@@ -228,3 +228,36 @@ test('Miga types along with the command preview and releases its keys on exit', 
   await page.clock.runFor(160);
   await expect(down).toHaveCount(0);
 });
+
+test('Miga types cat cat on hover or focus and can still be petted', async ({
+  page,
+  isMobile,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+  await page.goto('/en/');
+  const cat = page.getByRole('button', { name: 'Pet Miga' });
+  const output = page.locator('[data-command]');
+  await cat.scrollIntoViewIfNeeded();
+  await page.clock.runFor(64);
+  if (isMobile) await cat.focus();
+  else await cat.hover();
+  await page.clock.runFor(220);
+  const partial = await output.innerText();
+  expect(partial.length).toBeGreaterThan(0);
+  expect(partial.length).toBeLessThan(7);
+  expect('cat cat'.startsWith(partial)).toBe(true);
+  await page.clock.runFor(200);
+  await expect(output).toHaveText('cat cat');
+  await cat.focus();
+  await page.keyboard.press('Enter');
+  await page.clock.runFor(32);
+  await expect(page.locator('[data-miga] > svg')).toHaveAttribute(
+    'data-pose',
+    'petted',
+  );
+  if (!isMobile) await page.mouse.move(0, 0);
+  await cat.blur();
+  await page.clock.runFor(32);
+  await expect(output).toHaveText('cd ~');
+});

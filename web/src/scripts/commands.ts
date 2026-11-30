@@ -51,9 +51,10 @@ export function initializeCommands() {
     }
     const start = performance.now();
     let written = 0;
-    // A fixed total duration prevents longer paths from delaying navigation.
+    // Give short commands time for visible paw strokes and cap long URLs.
+    const duration = Math.max(320, Math.min(800, command.length * 38));
     const type = (now: number) => {
-      const progress = Math.min((now - start) / 180, 1);
+      const progress = Math.min((now - start) / duration, 1);
       const end = Math.max(1, Math.ceil(progress * command.length));
       if (end > written) {
         output.textContent = command.slice(0, end);

@@ -102,7 +102,7 @@ hasta que el visitante vuelva a desplazarse: no necesita llegar a la parte super
 para considerarse seleccionado. Los enlaces siguen siendo nativos sin JavaScript.
 
 El evento interno del índice sincroniza el scroll, los desplegables y la consola.
-Se reutilizan `data-preview-command`, la escritura de 180 ms y las preferencias
+Se reutilizan `data-preview-command`, la escritura sincronizada con Miga y las preferencias
 existentes; no se añade otro motor de animación ni se ejecutan comandos reales.
 
 ## Verificación
@@ -166,7 +166,7 @@ visual de Homelab cerrado al final en escritorio y abierto en móvil.
 
 La mascota usa el margen inferior izquierdo cuando cabe y pasa al flujo de la
 página, antes del pie, en pantallas estrechas o bajas. Se puede acariciar con
-clic, toque, Enter o Espacio. Cuando la franja escribe un comando al señalar o enfocar un enlace, Miga pulsa las teclas al ritmo del texto. El encuadre incluye el recorrido completo de su ratón. El control de movimiento del portafolio también
+clic, toque, Enter o Espacio. Cuando la franja escribe un comando al señalar o enfocar un enlace, Miga pulsa las teclas al ritmo del texto. El encuadre incluye el recorrido completo de su ratón. Al señalar a Miga o enfocar su botón, la franja escribe `cat cat`. Las vistas previas duran entre 320 y 800 ms según la longitud del comando. El control de movimiento del portafolio también
 controla a Miga. Con movimiento reducido o sin JavaScript queda el dibujo estático.
 
 La escena, las poses de reposo y el controlador de `web/src/vendor/miga/` se generan desde el proyecto
