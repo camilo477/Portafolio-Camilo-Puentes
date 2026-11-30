@@ -135,16 +135,26 @@ pullportafolio --visitas
 El informe muestra una fila por día, según el reloj local del servidor. Cada
 carga o recarga de una portada o ficha cuenta como página vista. La primera
 carga del día desde un navegador cuenta también como navegador estimado. Una
-cookie propia, `portfolio_day`, guarda solo la fecha, igual para todos, y
-caduca a las 24 horas. Cambiar de idioma o de proyecto conserva esa marca.
-Abrir varias pestañas a la vez en la primera visita, bloquear o borrar la
-cookie, o usar otro dispositivo puede contar de nuevo a la misma persona.
+cookie propia, `portfolio_visit`, guarda la fecha y un valor aleatorio que cambia
+cada día. Cambiar de idioma o de proyecto conserva esa marca. Borrar o bloquear
+la cookie, usar otro dispositivo o abrir dos primeras pestañas simultáneas
+puede contar de nuevo a la misma persona.
 
-El registro de acceso de este sitio guarda únicamente la fecha y la categoría
-`primera` o `repetida`. La medición funciona sin JavaScript. Solo cuenta
-navegaciones identificadas como documentos que llegan a Nginx. Omite descargas,
-precargas y solicitudes con Do Not Track o Global Privacy Control activados.
-Un navegador automatizado también puede contar.
+El registro guarda hora, primera visita o repetición, un código abreviado de
+navegador, la ruta pública sin parámetros y una categoría de dispositivo.
+Funciona sin JavaScript. Se excluyen descargas, precargas y solicitudes con
+Do Not Track o Global Privacy Control activados. Los navegadores automatizados
+pueden contar. Las anclas y el contenido leído dentro de una página no generan
+vistas.
+
+Tras activar la versión estática, el despliegue instala un temporizador de
+systemd. Una vez por minuto, publica de forma atómica
+`/var/lib/portfolio-visits/informe.json`, fuera del directorio web.
+El Hub monta únicamente ese directorio como solo lectura para mostrar el resumen
+y las últimas 100 vistas tras el inicio de sesión en
+[Visitas al portafolio](https://hub.camiska.lat/#visitas).
+Para comprobar la exportación, usa `systemctl status portfolio-visits.timer`.
+Los registros antiguos de dos columnas siguen aportando totales diarios.
 
 El informe lee `/var/log/nginx/portfolio-visits.log` y sus rotaciones numéricas,
 incluidas las comprimidas. El historial comienza al activar la configuración y

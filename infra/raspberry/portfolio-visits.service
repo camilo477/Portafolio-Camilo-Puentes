@@ -1,0 +1,13 @@
+[Unit]
+Description=Actualizar el informe privado de visitas del portafolio
+
+[Service]
+Type=oneshot
+User=www-data
+SupplementaryGroups=adm
+StateDirectory=portfolio-visits
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ExecStart=/usr/bin/python3 /usr/local/lib/portfolio/visitas.py --exportar /var/lib/portfolio-visits/informe.json

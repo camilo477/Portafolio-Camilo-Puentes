@@ -7,6 +7,7 @@ base=/var/www/portfolio
 current=$(readlink "$base/current" || true)
 if [[ $current == *-"$revision" ]] \
   && curl --fail --silent --max-time 5 http://127.0.0.1:3003/en/ | grep -F 'Camilo Puentes Portfolio' >/dev/null; then
+  bash "$repo/infra/raspberry/instalar-informe.sh"
   printf 'La versión %s ya está publicada en https://camiska.lat/\n' "$revision"
   exit 0
 fi
@@ -41,6 +42,7 @@ fi
 chmod -R a+rX "$candidate"
 cp "$repo/infra/raspberry/nginx.conf" "$repo/infra/raspberry/activate-release.sh" "$helpers/"
 bash "$helpers/activate-release.sh" "$release"
+bash "$repo/infra/raspberry/instalar-informe.sh"
 install -d "$HOME/bin"
 install -m 755 "$repo/scripts/pullportafolio" "$HOME/bin/pullportafolio"
 printf 'Portafolio actualizado: https://camiska.lat/\n'

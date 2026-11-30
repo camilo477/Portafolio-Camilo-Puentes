@@ -40,5 +40,5 @@ rsync -rlt --chmod=D755,F644 -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
 rsync -rlt --chmod=D755,F644 -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
   "$repo_dir/infra/raspberry/" "$destination:$remote_root/.deployment/$release/"
 ssh "${ssh_options[@]}" "$destination" \
-  "bash '$remote_root/.deployment/$release/activate-release.sh' '$release'"
+  "bash '$remote_root/.deployment/$release/activate-release.sh' '$release' && bash '$remote_root/.deployment/$release/instalar-informe.sh'"
 printf 'Publicación completada: %s\n' "$release"

@@ -1,0 +1,10 @@
+[Unit]
+Description=Actualizar cada minuto las visitas del Hub
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
