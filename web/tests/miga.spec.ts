@@ -235,6 +235,59 @@ test('Miga types along with the command preview and releases its keys on exit', 
   await expect(down).toHaveCount(0);
 });
 
+test('typing leaves the drawn mouse parked until the next pointer gesture', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+  await page.goto('/es/');
+  const scene = page.locator('[data-miga]');
+  const mouse = scene.locator('[data-part="mouse"]');
+  const position = () => mouse.getAttribute('transform');
+  const move = (dx: number) =>
+    page.evaluate(
+      (delta) =>
+        window.dispatchEvent(
+          new PointerEvent('pointermove', {
+            pointerType: 'mouse',
+            movementX: delta,
+            clientX: 500,
+            clientY: 400,
+          }),
+        ),
+      dx,
+    );
+  await page.clock.runFor(64);
+  await move(150);
+  await page.clock.runFor(320);
+  expect(await position()).not.toBe('translate(0 0)');
+  await move(-250);
+  await page.clock.runFor(48);
+  const parked = await position();
+  await page.keyboard.down('a');
+  await move(180);
+  await page.clock.runFor(96);
+  expect(await position()).toBe(parked);
+  await page.keyboard.up('a');
+  await page.clock.runFor(640);
+  expect(await position()).toBe(parked);
+  await move(120);
+  await page.clock.runFor(320);
+  expect(await position()).not.toBe(parked);
+
+  // Interrupt an in-flight slide with an actual terminal preview.
+  await move(-280);
+  const link = scene.locator('.miga-download');
+  await link.focus();
+  await page.clock.runFor(80);
+  const duringCommand = await position();
+  await page.clock.runFor(240);
+  expect(await position()).toBe(duringCommand);
+  await page.clock.runFor(800);
+  expect(await position()).toBe(duringCommand);
+});
+
 test('Miga types cat cat on hover or focus and can still be petted', async ({
   page,
   isMobile,

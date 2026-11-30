@@ -164,6 +164,18 @@ export function mountMiga(
     lastInput = now;
     nextIdle = now + range(16, 23);
   }
+  function releaseMouse() {
+    mouseUntil = 0;
+    contact = clickPending = false;
+    clickStart = scrollAt = -Infinity;
+    // Drop unfinished pointer travel where the paw last placed the mouse.
+    mouseTargetX = deviceX.v;
+    mouseTargetY = deviceY.v;
+    deviceX.velocity = deviceY.velocity = 0;
+  }
+  function typing() {
+    return held.size > 0 || previewKeys.size > 0;
+  }
   function releasePreview(key: SVGPolygonElement) {
     previewKeys.delete(key);
     if (!held.has(key)) key.setAttribute('fill', 'none');
@@ -176,7 +188,7 @@ export function mountMiga(
     }
     const now = performance.now() / 1000;
     activity(now);
-    mouseUntil = 0;
+    releaseMouse();
     // The terminal can reveal several characters in one paint. Keep the
     // latest contact on each side, so neither paw builds up a backlog.
     for (const character of text) {
@@ -193,10 +205,8 @@ export function mountMiga(
     for (const key of previewKeys.keys()) releasePreview(key);
     for (const key of held.keys()) key.setAttribute('fill', 'none');
     held.clear();
-    mouseUntil = 0;
-    pointerAt = scrollAt = petStart = clickStart = -Infinity;
-    clickPending = false;
-    contact = false;
+    releaseMouse();
+    pointerAt = petStart = -Infinity;
   }
   function render(now: number, dt: number) {
     clock += dt;
@@ -229,30 +239,28 @@ export function mountMiga(
       action = previous = pool[Math.floor(Math.random() * pool.length)];
       actionStart = now;
     }
-    const usingMouse = now < mouseUntil && !previewKeys.size,
+    if (mouseUntil && now >= mouseUntil) releaseMouse();
+    const usingMouse = now < mouseUntil,
       scrolling = now - scrollAt < 0.5;
-    if (!usingMouse) contact = false;
-    if (contact || !usingMouse) {
+    if (contact) {
       spring(deviceX, mouseTargetX, 21, dt);
       spring(deviceY, mouseTargetY, 21, dt);
     }
-    if (clickPending && contact && usingMouse) {
+    if (clickPending && contact) {
       clickStart = now;
       clickPending = false;
     }
-    if (!usingMouse) clickPending = false;
     const clickAge = now - clickStart;
     const click = clickAge < 0.18 ? Math.sin((Math.PI * clickAge) / 0.18) : 0;
     const mouseX = 36.5 + deviceX.v,
       mouseY = 153.5 + deviceY.v + click * 0.4;
-    mouse.setAttribute(
-      'transform',
-      `translate(${deviceX.v} ${deviceY.v + click * 0.4})`,
-    );
-    wheel.setAttribute(
-      'transform',
-      `translate(0 ${scrolling ? direction * Math.sin(clock * 28) * Math.exp(-9 * (now - scrollAt)) : 0})`,
-    );
+    mouse.setAttribute('transform', `translate(${deviceX.v} ${deviceY.v})`);
+    if (contact) {
+      wheel.setAttribute(
+        'transform',
+        `translate(0 ${scrolling ? direction * Math.sin(clock * 28) * Math.exp(-9 * (now - scrollAt)) : 0})`,
+      );
+    }
     const age = now - petStart;
     const pet = smooth(age / 0.14) * (1 - smooth((age - 0.3) / 0.48));
     const lastKey = [...held.keys()].at(-1) ?? [...previewKeys.keys()].at(-1);
@@ -260,7 +268,7 @@ export function mountMiga(
       keyY = lastKey ? Number(lastKey.dataset.y) : 151;
     let lookX = 0,
       lookY = 0.1;
-    if (now - pointerAt < 0.6 && !previewKeys.size) {
+    if (now - pointerAt < 0.6 && !typing()) {
       lookX = gazeX;
       lookY = gazeY;
     } else if (scrolling && !previewKeys.size) {
@@ -503,7 +511,7 @@ export function mountMiga(
     const bounds = svg.getBoundingClientRect();
     gazeX = bound((event.clientX - bounds.left - bounds.width * faceX) / 220);
     gazeY = bound((event.clientY - bounds.top - bounds.height * faceY) / 220);
-    if (event.pointerType !== 'touch') {
+    if (event.pointerType !== 'touch' && !typing()) {
       mouseUntil = now + 0.5;
       mouseTargetX = bound(mouseTargetX - (event.movementX * 12) / 400, 12);
       mouseTargetY = bound(mouseTargetY - (event.movementY * 10) / 400, 10);
@@ -523,6 +531,7 @@ export function mountMiga(
           activity(now);
           const key = keys.get(e.code);
           if (!key || e.repeat) return;
+          releaseMouse();
           held.delete(key);
           held.set(key, Infinity);
           key.setAttribute('fill', '#829294');
@@ -543,7 +552,7 @@ export function mountMiga(
         'pointerdown',
         (e) => {
           point(e);
-          if (e.pointerType !== 'touch') clickPending = true;
+          if (e.pointerType !== 'touch' && !typing()) clickPending = true;
         },
         options,
       );
@@ -552,6 +561,7 @@ export function mountMiga(
         (e) => {
           const now = performance.now() / 1000;
           activity(now);
+          if (typing()) return;
           mouseUntil = now + 0.5;
           scrollAt = now;
           direction = Math.sign(e.deltaY || e.deltaX);
