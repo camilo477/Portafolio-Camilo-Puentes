@@ -88,14 +88,23 @@ test('Miga fits between the professional links and command bar or goes inline', 
       [800, 12],
     ]) {
       await page.mouse.move(pointerX, 400);
+      let pointerY = 400;
       await expect
-        .poll(async () => {
-          const offset = await mouse.evaluate(
-            (el) =>
-              (el as SVGGraphicsElement).transform.baseVal.getItem(0).matrix.e,
-          );
-          return Math.abs(offset - stop);
-        })
+        .poll(
+          async () => {
+            // Keep the paw on the mouse while the spring approaches its stop.
+            // A stationary pointer intentionally parks it after half a second.
+            pointerY = pointerY === 400 ? 401 : 400;
+            await page.mouse.move(pointerX, pointerY);
+            const offset = await mouse.evaluate(
+              (el) =>
+                (el as SVGGraphicsElement).transform.baseVal.getItem(0).matrix
+                  .e,
+            );
+            return Math.abs(offset - stop);
+          },
+          { intervals: [60] },
+        )
         .toBeLessThan(0.1);
       const rect = (await mouse.boundingBox())!;
       expect(rect.x).toBeGreaterThan(bounds.x + 2);
