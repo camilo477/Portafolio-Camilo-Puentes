@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/sidebars.css';
 import ProfessionalLinks from '../components/ProfessionalLinks.astro';
+import Miga from '../components/Miga.astro';
 import ContextIndex from '../components/ContextIndex.astro';
 import Seo from '../components/Seo.astro';
 import { homeIndex, type IndexEntry } from '../lib/context-index';
@@ -127,6 +128,7 @@ const indexEntries =
     <main id="main" class="wrap" tabindex="-1">
       <slot />
     </main>
+    <Miga lang={lang} />
     <footer class="site-footer wrap">
       <div>
         <p>{t.footer}</p>

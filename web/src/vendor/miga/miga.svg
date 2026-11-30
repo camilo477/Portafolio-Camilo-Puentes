@@ -1,0 +1,272 @@
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="19 29 175 169" fill="none">
+  <path d="M135 143 C153 142 171 144 181 151 C191 158 184 168 174 166 C164 165 158 160 161 157 C164 154 170 160 176 160 C181 161 184 158 179 155 C169 149 152 149 136 151 C131 150 130 145 135 143 Z" fill="#2B2E30" data-part="tail" />
+  <path d="M135 143 C149 142 165 143 169 149 C174 157 165 161 157 157 C152 155 147 150 147 146 C147 142 151 143 152 147 C154 151 161 155 163 152 C165 150 151 148 136 151 C131 150 130 145 135 143 Z" data-part="tail-curled" fill="#2B2E30" opacity="0" />
+  <g data-part="mouse">
+    <path d="M36.8 150.2 C40.4 150.2 42.4 152.6 41.9 156.5 C41.5 159.8 40.4 163.8 38.1 165.9 C36 167.8 31.2 167.6 28.5 165.9 C26.5 164.7 26.7 162.4 27.2 159.6 C27.8 156.4 29.5 152.9 32.1 151.3 C33.5 150.5 35.4 150.1 36.8 150.2 Z" fill="#a9b4b6" />
+    <path d="M36.8 148.9 C40.3 148.9 42.2 151.3 41.7 155.2 C41.3 158.4 40.3 162.4 38.1 164.5 C36.1 166.3 31.3 166.1 28.6 164.5 C26.7 163.4 26.9 161.2 27.4 158.4 C28 155.2 29.6 151.6 32.2 150 C33.5 149.2 35.4 148.8 36.8 148.9 Z" fill="#cdd3cf" />
+    <path d="M32.6 165.6 Q33.1 162.3 34.3 158.5 M27.7 157 Q30.3 158.5 34.3 158.5 Q38.3 159.4 40.7 158.8" fill="none" stroke="#9aa7a9" stroke-width=".75" stroke-linecap="round" />
+    <path d="M32.6 160 C32.9 158.8 34.9 159.1 34.7 160.4 L34 163.4 C33.7 164.7 31.7 164.2 31.9 163 Z" fill="#59696e" data-part="mouse-wheel" />
+  </g>
+  <g fill="#1C1E20" data-part="hind-feet">
+    <path d="M69 146 C59 147 55 153 60 157 C67 161 81 159 87 155 C89 150 80 145 69 146 Z" />
+    <path d="M133 146 C125 147 123 153 128 157 C136 161 150 159 152 155 C153 150 143 145 133 146 Z" />
+  </g>
+  <g data-part="torso">
+    <path d="M104 88 C90 86 78 95 76 109 C73 120 65 123 65 137 C63 150 76 158 95 157 C111 159 135 158 143 148 C150 136 135 123 131 111 C127 97 116 88 104 88 Z" fill="#252729" data-part="body" />
+    <path d="M77 123 C68 125 63 133 65 142 C66 151 77 155 88 154 C84 149 79 146 78 139 C78 133 80 127 77 123 Z" fill="#2B2E30" data-part="hip-left" />
+    <path d="M126 122 C136 125 144 133 142 144 C141 152 132 157 119 155 C123 149 129 146 129 139 C130 132 126 127 126 122 Z" fill="#1C1E20" data-part="hip-right" />
+    <path d="M87 86 C80 102 78 118 84 135 C88 146 97 153 109 154 C124 154 136 146 135 135 C134 119 124 104 119 89 C110 82 96 81 87 86 Z" fill="#2B2E30" data-part="chest-volume" />
+    <path d="M82 91 C93 96 110 100 125 91 C123 101 115 109 104 109 C94 108 85 101 82 91 Z" fill="#1C1E20" data-part="neck-shade" />
+  </g>
+  <g data-part="keyboard">
+    <polygon points="177.84,185.75 59.75,185.27 62.70,159.05 172.72,159.53" fill="#647078" transform="translate(0 1.64)" />
+    <polygon points="177.84,185.75 59.75,185.27 62.70,159.05 172.72,159.53" fill="#929ea2" />
+    <polygon data-key="Backquote" data-paw="1" data-x="172.30" data-y="177.44" fill="#ccd2ce" points="174.69,179.05 170.51,179.03 169.93,175.82 174.08,175.84" />
+    <polygon data-key="Digit1" data-paw="1" data-x="167.41" data-y="177.41" fill="#ccd2ce" points="169.77,179.03 165.59,179.01 165.06,175.80 169.20,175.82" />
+    <polygon data-key="Digit2" data-paw="1" data-x="162.51" data-y="177.39" fill="#ccd2ce" points="164.85,179.01 160.68,178.99 160.18,175.78 164.33,175.80" />
+    <polygon data-key="Digit3" data-paw="1" data-x="157.62" data-y="177.37" fill="#ccd2ce" points="159.94,178.99 155.76,178.97 155.31,175.76 159.45,175.78" />
+    <polygon data-key="Digit4" data-paw="1" data-x="152.72" data-y="177.35" fill="#ccd2ce" points="155.02,178.97 150.84,178.95 150.44,175.74 154.58,175.76" />
+    <polygon data-key="Digit5" data-paw="1" data-x="147.82" data-y="177.33" fill="#ccd2ce" points="150.11,178.94 145.93,178.93 145.56,175.72 149.70,175.74" />
+    <polygon data-key="Digit6" data-paw="1" data-x="142.93" data-y="177.31" fill="#ccd2ce" points="145.19,178.92 141.01,178.91 140.69,175.70 144.83,175.72" />
+    <polygon data-key="Digit7" data-paw="1" data-x="138.03" data-y="177.29" fill="#ccd2ce" points="140.27,178.90 136.09,178.89 135.81,175.68 139.96,175.70" />
+    <polygon data-key="Digit8" data-paw="0" data-x="133.14" data-y="177.27" fill="#ccd2ce" points="135.36,178.88 131.18,178.87 130.94,175.66 135.08,175.68" />
+    <polygon data-key="Digit9" data-paw="0" data-x="128.24" data-y="177.25" fill="#ccd2ce" points="130.44,178.86 126.26,178.85 126.06,175.64 130.21,175.66" />
+    <polygon data-key="Digit0" data-paw="0" data-x="123.35" data-y="177.23" fill="#ccd2ce" points="125.52,178.84 121.35,178.82 121.19,175.62 125.33,175.64" />
+    <polygon data-key="Minus" data-paw="0" data-x="118.45" data-y="177.21" fill="#ccd2ce" points="120.61,178.82 116.43,178.80 116.31,175.60 120.46,175.62" />
+    <polygon data-key="Equal" data-paw="0" data-x="113.56" data-y="177.19" fill="#ccd2ce" points="115.69,178.80 111.51,178.78 111.44,175.58 115.58,175.59" />
+    <polygon data-key="Backspace" data-paw="0" data-x="106.21" data-y="177.16" fill="#ccd2ce" points="110.78,178.78 101.68,178.74 101.69,175.54 110.71,175.57" />
+    <polygon data-key="Tab" data-paw="1" data-x="170.39" data-y="173.66" fill="#ccd2ce" points="173.97,175.28 167.40,175.25 166.84,172.04 173.36,172.07" />
+    <polygon data-key="KeyQ" data-paw="1" data-x="164.34" data-y="173.63" fill="#ccd2ce" points="166.67,175.24 162.53,175.23 162.02,172.02 166.12,172.04" />
+    <polygon data-key="KeyW" data-paw="1" data-x="159.49" data-y="173.61" fill="#ccd2ce" points="161.80,175.22 157.66,175.21 157.19,172.00 161.30,172.02" />
+    <polygon data-key="KeyE" data-paw="1" data-x="154.64" data-y="173.59" fill="#ccd2ce" points="156.93,175.20 152.80,175.19 152.37,171.98 156.47,172.00" />
+    <polygon data-key="KeyR" data-paw="1" data-x="149.80" data-y="173.57" fill="#ccd2ce" points="152.07,175.18 147.93,175.17 147.54,171.96 151.65,171.98" />
+    <polygon data-key="KeyT" data-paw="1" data-x="144.95" data-y="173.55" fill="#ccd2ce" points="147.20,175.16 143.06,175.14 142.72,171.94 146.82,171.96" />
+    <polygon data-key="KeyY" data-paw="1" data-x="140.10" data-y="173.53" fill="#ccd2ce" points="142.33,175.14 138.20,175.12 137.89,171.92 141.99,171.94" />
+    <polygon data-key="KeyU" data-paw="0" data-x="135.26" data-y="173.51" fill="#ccd2ce" points="137.47,175.12 133.33,175.10 133.07,171.90 137.17,171.92" />
+    <polygon data-key="KeyI" data-paw="0" data-x="130.41" data-y="173.49" fill="#ccd2ce" points="132.60,175.10 128.46,175.08 128.24,171.88 132.34,171.89" />
+    <polygon data-key="KeyO" data-paw="0" data-x="125.57" data-y="173.47" fill="#ccd2ce" points="127.73,175.08 123.59,175.06 123.42,171.86 127.52,171.87" />
+    <polygon data-key="KeyP" data-paw="0" data-x="120.72" data-y="173.45" fill="#ccd2ce" points="122.86,175.06 118.73,175.04 118.59,171.84 122.69,171.85" />
+    <polygon data-key="BracketLeft" data-paw="0" data-x="115.87" data-y="173.43" fill="#ccd2ce" points="118.00,175.04 113.86,175.02 113.77,171.82 117.87,171.83" />
+    <polygon data-key="BracketRight" data-paw="0" data-x="111.03" data-y="173.41" fill="#ccd2ce" points="113.13,175.02 108.99,175.00 108.94,171.80 113.04,171.81" />
+    <polygon data-key="CapsLock" data-paw="1" data-x="169.11" data-y="169.88" fill="#ccd2ce" points="173.25,171.50 165.54,171.47 165.00,168.26 172.64,168.30" />
+    <polygon data-key="KeyA" data-paw="1" data-x="162.51" data-y="169.86" fill="#ccd2ce" points="164.82,171.47 160.72,171.45 160.22,168.24 164.28,168.26" />
+    <polygon data-key="KeyS" data-paw="1" data-x="157.72" data-y="169.83" fill="#ccd2ce" points="160.00,171.45 155.91,171.43 155.45,168.22 159.51,168.24" />
+    <polygon data-key="KeyD" data-paw="1" data-x="152.92" data-y="169.81" fill="#ccd2ce" points="155.18,171.43 151.09,171.41 150.67,168.20 154.73,168.22" />
+    <polygon data-key="KeyF" data-paw="1" data-x="148.12" data-y="169.79" fill="#ccd2ce" points="150.37,171.41 146.27,171.39 145.90,168.18 149.95,168.20" />
+    <polygon data-key="KeyG" data-paw="1" data-x="143.32" data-y="169.77" fill="#ccd2ce" points="145.55,171.39 141.45,171.37 141.12,168.16 145.18,168.18" />
+    <polygon data-key="KeyH" data-paw="1" data-x="138.53" data-y="169.75" fill="#ccd2ce" points="140.73,171.36 136.64,171.35 136.34,168.14 140.40,168.16" />
+    <polygon data-key="KeyJ" data-paw="0" data-x="133.73" data-y="169.73" fill="#ccd2ce" points="135.91,171.34 131.82,171.33 131.57,168.12 135.63,168.14" />
+    <polygon data-key="KeyK" data-paw="0" data-x="128.93" data-y="169.71" fill="#ccd2ce" points="131.09,171.32 127.00,171.31 126.79,168.10 130.85,168.12" />
+    <polygon data-key="KeyL" data-paw="0" data-x="124.14" data-y="169.69" fill="#ccd2ce" points="126.28,171.30 122.18,171.29 122.01,168.08 126.07,168.10" />
+    <polygon data-key="Semicolon" data-paw="0" data-x="119.34" data-y="169.67" fill="#ccd2ce" points="121.46,171.28 117.36,171.27 117.24,168.06 121.30,168.08" />
+    <polygon data-key="Quote" data-paw="0" data-x="114.54" data-y="169.65" fill="#ccd2ce" points="116.64,171.26 112.55,171.24 112.46,168.04 116.52,168.06" />
+    <polygon data-key="Backslash" data-paw="0" data-x="109.75" data-y="169.63" fill="#ccd2ce" points="111.82,171.24 107.73,171.22 107.69,168.02 111.75,168.04" />
+    <polygon data-key="Enter" data-paw="0" data-x="104.36" data-y="171.49" fill="#ccd2ce" points="108.26,175.00 101.69,174.97 101.72,167.99 106.97,168.01 107.01,171.79 108.22,171.79" />
+    <polygon data-key="ShiftLeft" data-paw="1" data-x="169.62" data-y="166.12" fill="#ccd2ce" points="172.53,167.73 167.29,167.71 166.72,164.50 171.92,164.52" />
+    <polygon data-key="IntlBackslash" data-paw="1" data-x="164.28" data-y="166.09" fill="#ccd2ce" points="166.57,167.71 162.52,167.69 162.00,164.48 166.01,164.50" />
+    <polygon data-key="KeyZ" data-paw="1" data-x="159.53" data-y="166.07" fill="#ccd2ce" points="161.80,167.68 157.75,167.67 157.27,164.46 161.29,164.48" />
+    <polygon data-key="KeyX" data-paw="1" data-x="154.78" data-y="166.05" fill="#ccd2ce" points="157.04,167.66 152.98,167.65 152.54,164.44 156.56,164.46" />
+    <polygon data-key="KeyC" data-paw="1" data-x="150.03" data-y="166.03" fill="#ccd2ce" points="152.27,167.64 148.21,167.63 147.82,164.42 151.83,164.44" />
+    <polygon data-key="KeyV" data-paw="1" data-x="145.28" data-y="166.01" fill="#ccd2ce" points="147.50,167.62 143.44,167.61 143.09,164.40 147.11,164.42" />
+    <polygon data-key="KeyB" data-paw="1" data-x="140.54" data-y="165.99" fill="#ccd2ce" points="142.73,167.60 138.68,167.59 138.36,164.38 142.38,164.40" />
+    <polygon data-key="KeyN" data-paw="0" data-x="135.79" data-y="165.97" fill="#ccd2ce" points="137.96,167.58 133.91,167.57 133.64,164.36 137.65,164.38" />
+    <polygon data-key="KeyM" data-paw="0" data-x="131.04" data-y="165.95" fill="#ccd2ce" points="133.19,167.56 129.14,167.54 128.91,164.34 132.93,164.36" />
+    <polygon data-key="Comma" data-paw="0" data-x="126.29" data-y="165.93" fill="#ccd2ce" points="128.42,167.54 124.37,167.52 124.18,164.32 128.20,164.34" />
+    <polygon data-key="Period" data-paw="0" data-x="121.55" data-y="165.91" fill="#ccd2ce" points="123.65,167.52 119.60,167.50 119.45,164.30 123.47,164.31" />
+    <polygon data-key="Slash" data-paw="0" data-x="116.80" data-y="165.89" fill="#ccd2ce" points="118.89,167.50 114.83,167.48 114.73,164.28 118.75,164.29" />
+    <polygon data-key="ShiftRight" data-paw="0" data-x="107.90" data-y="165.85" fill="#ccd2ce" points="114.12,167.48 101.72,167.43 101.73,164.22 114.02,164.27" />
+    <polygon data-key="ControlLeft" data-paw="1" data-x="168.93" data-y="162.34" fill="#ccd2ce" points="171.82,163.96 166.62,163.94 166.06,160.73 171.21,160.75" />
+    <polygon data-key="MetaLeft" data-paw="1" data-x="163.05" data-y="162.32" fill="#ccd2ce" points="165.92,163.93 160.72,163.91 160.21,160.70 165.36,160.73" />
+    <polygon data-key="AltLeft" data-paw="1" data-x="157.18" data-y="162.29" fill="#ccd2ce" points="160.02,163.91 154.83,163.89 154.37,160.68 159.51,160.70" />
+    <polygon data-key="Space" data-paw="1" data-x="139.56" data-y="162.22" fill="#ccd2ce" points="154.12,163.88 125.33,163.76 125.13,160.55 153.66,160.68" />
+    <polygon data-key="AltRight" data-paw="0" data-x="121.94" data-y="162.14" fill="#ccd2ce" points="124.62,163.75 119.43,163.73 119.28,160.53 124.43,160.55" />
+    <polygon data-key="MetaRight" data-paw="0" data-x="116.07" data-y="162.11" fill="#ccd2ce" points="118.72,163.73 113.53,163.71 113.44,160.50 118.58,160.52" />
+    <polygon data-key="ContextMenu" data-paw="0" data-x="110.19" data-y="162.09" fill="#ccd2ce" points="112.82,163.70 107.63,163.68 107.59,160.47 112.73,160.50" />
+    <polygon data-key="ControlRight" data-paw="0" data-x="104.32" data-y="162.06" fill="#ccd2ce" points="106.92,163.68 101.73,163.65 101.74,160.45 106.89,160.47" />
+    <polygon data-key="Escape" data-paw="1" data-x="173.28" data-y="182.72" fill="#ccd2ce" points="175.69,184.33 171.45,184.31 170.88,181.10 175.08,181.12" />
+    <polygon data-key="F1" data-paw="1" data-x="163.35" data-y="182.68" fill="#ccd2ce" points="165.72,184.29 161.48,184.27 160.99,181.06 165.20,181.08" />
+    <polygon data-key="F2" data-paw="1" data-x="158.38" data-y="182.65" fill="#ccd2ce" points="160.74,184.27 156.50,184.25 156.05,181.04 160.25,181.06" />
+    <polygon data-key="F3" data-paw="1" data-x="153.42" data-y="182.63" fill="#ccd2ce" points="155.75,184.25 151.51,184.23 151.11,181.02 155.31,181.04" />
+    <polygon data-key="F4" data-paw="1" data-x="148.46" data-y="182.61" fill="#ccd2ce" points="150.77,184.23 146.53,184.21 146.16,181.00 150.37,181.02" />
+    <polygon data-key="F5" data-paw="1" data-x="141.01" data-y="182.58" fill="#ccd2ce" points="143.29,184.19 139.05,184.18 138.75,180.97 142.95,180.99" />
+    <polygon data-key="F6" data-paw="0" data-x="136.05" data-y="182.56" fill="#ccd2ce" points="138.30,184.17 134.07,184.16 133.80,180.95 138.01,180.97" />
+    <polygon data-key="F7" data-paw="0" data-x="131.08" data-y="182.54" fill="#ccd2ce" points="133.32,184.15 129.08,184.14 128.86,180.93 133.06,180.95" />
+    <polygon data-key="F8" data-paw="0" data-x="126.12" data-y="182.52" fill="#ccd2ce" points="128.33,184.13 124.10,184.12 123.92,180.91 128.12,180.93" />
+    <polygon data-key="F9" data-paw="0" data-x="118.67" data-y="182.49" fill="#ccd2ce" points="120.86,184.10 116.62,184.08 116.50,180.88 120.70,180.90" />
+    <polygon data-key="F10" data-paw="0" data-x="113.71" data-y="182.47" fill="#ccd2ce" points="115.87,184.08 111.63,184.06 111.56,180.86 115.76,180.88" />
+    <polygon data-key="F11" data-paw="0" data-x="108.74" data-y="182.45" fill="#ccd2ce" points="110.88,184.06 106.65,184.04 106.62,180.84 110.82,180.86" />
+    <polygon data-key="F12" data-paw="0" data-x="103.78" data-y="182.43" fill="#ccd2ce" points="105.90,184.04 101.66,184.02 101.67,180.82 105.87,180.83" />
+    <polygon data-key="PrintScreen" data-paw="0" data-x="96.33" data-y="182.40" fill="#ccd2ce" points="98.42,184.01 94.18,183.99 94.26,180.79 98.46,180.80" />
+    <polygon data-key="ScrollLock" data-paw="0" data-x="91.37" data-y="182.38" fill="#ccd2ce" points="93.44,183.99 89.20,183.97 89.31,180.77 93.52,180.78" />
+    <polygon data-key="Pause" data-paw="0" data-x="86.40" data-y="182.36" fill="#ccd2ce" points="88.45,183.97 84.21,183.95 84.37,180.75 88.57,180.76" />
+    <polygon data-key="Insert" data-paw="0" data-x="96.42" data-y="177.12" fill="#ccd2ce" points="98.48,178.73 94.31,178.71 94.38,175.51 98.52,175.52" />
+    <polygon data-key="Home" data-paw="0" data-x="91.53" data-y="177.10" fill="#ccd2ce" points="93.57,178.71 89.39,178.69 89.50,175.49 93.65,175.50" />
+    <polygon data-key="PageUp" data-paw="0" data-x="86.63" data-y="177.08" fill="#ccd2ce" points="88.65,178.69 84.47,178.67 84.63,175.46 88.77,175.48" />
+    <polygon data-key="Delete" data-paw="0" data-x="96.49" data-y="173.35" fill="#ccd2ce" points="98.53,174.96 94.39,174.94 94.47,171.73 98.57,171.75" />
+    <polygon data-key="End" data-paw="0" data-x="91.64" data-y="173.32" fill="#ccd2ce" points="93.66,174.94 89.52,174.92 89.64,171.71 93.74,171.73" />
+    <polygon data-key="PageDown" data-paw="0" data-x="86.80" data-y="173.30" fill="#ccd2ce" points="88.79,174.92 84.66,174.90 84.81,171.69 88.92,171.71" />
+    <polygon data-key="ArrowLeft" data-paw="0" data-x="96.69" data-y="162.03" fill="#ccd2ce" points="98.66,163.64 94.65,163.62 94.73,160.42 98.70,160.44" />
+    <polygon data-key="ArrowDown" data-paw="0" data-x="91.99" data-y="162.01" fill="#ccd2ce" points="93.94,163.62 89.93,163.60 90.05,160.40 94.02,160.41" />
+    <polygon data-key="ArrowRight" data-paw="0" data-x="87.29" data-y="161.99" fill="#ccd2ce" points="89.22,163.60 85.21,163.58 85.37,160.38 89.35,160.39" />
+    <polygon data-key="ArrowUp" data-paw="0" data-x="91.87" data-y="165.78" fill="#ccd2ce" points="93.85,167.39 89.80,167.38 89.91,164.17 93.93,164.19" />
+    <polygon data-key="NumLock" data-paw="0" data-x="79.29" data-y="177.05" fill="#ccd2ce" points="81.28,178.66 77.10,178.64 77.32,175.43 81.46,175.45" />
+    <polygon data-key="NumpadDivide" data-paw="0" data-x="74.39" data-y="177.03" fill="#ccd2ce" points="76.36,178.64 72.18,178.62 72.44,175.41 76.59,175.43" />
+    <polygon data-key="NumpadMultiply" data-paw="0" data-x="69.50" data-y="177.00" fill="#ccd2ce" points="71.44,178.62 67.27,178.60 67.57,175.39 71.71,175.41" />
+    <polygon data-key="NumpadSubtract" data-paw="0" data-x="64.60" data-y="176.98" fill="#ccd2ce" points="66.53,178.60 62.35,178.58 62.69,175.37 66.84,175.39" />
+    <polygon data-key="Numpad7" data-paw="0" data-x="79.53" data-y="173.27" fill="#ccd2ce" points="81.49,174.89 77.36,174.87 77.58,171.66 81.68,171.68" />
+    <polygon data-key="Numpad8" data-paw="0" data-x="74.68" data-y="173.25" fill="#ccd2ce" points="76.63,174.87 72.49,174.85 72.75,171.64 76.85,171.66" />
+    <polygon data-key="Numpad9" data-paw="0" data-x="69.83" data-y="173.23" fill="#ccd2ce" points="71.76,174.84 67.62,174.83 67.93,171.62 72.03,171.64" />
+    <polygon data-key="Numpad4" data-paw="0" data-x="79.76" data-y="169.50" fill="#ccd2ce" points="81.71,171.11 77.62,171.10 77.84,167.89 81.90,167.91" />
+    <polygon data-key="Numpad5" data-paw="0" data-x="74.97" data-y="169.48" fill="#ccd2ce" points="76.89,171.09 72.80,171.08 73.06,167.87 77.12,167.89" />
+    <polygon data-key="Numpad6" data-paw="0" data-x="70.17" data-y="169.46" fill="#ccd2ce" points="72.08,171.07 67.98,171.06 68.28,167.85 72.34,167.87" />
+    <polygon data-key="Numpad1" data-paw="0" data-x="80.00" data-y="165.73" fill="#ccd2ce" points="81.93,167.34 77.87,167.32 78.09,164.12 82.11,164.14" />
+    <polygon data-key="Numpad2" data-paw="0" data-x="75.25" data-y="165.71" fill="#ccd2ce" points="77.16,167.32 73.11,167.30 73.37,164.10 77.39,164.11" />
+    <polygon data-key="Numpad3" data-paw="0" data-x="70.51" data-y="165.69" fill="#ccd2ce" points="72.39,167.30 68.34,167.28 68.64,164.08 72.66,164.09" />
+    <polygon data-key="NumpadAdd" data-paw="0" data-x="65.18" data-y="171.33" fill="#ccd2ce" points="66.89,174.82 62.76,174.81 63.51,167.83 67.57,167.85" />
+    <polygon data-key="NumpadEnter" data-paw="0" data-x="65.95" data-y="163.78" fill="#ccd2ce" points="67.62,167.28 63.57,167.26 64.32,160.28 68.30,160.30" />
+    <polygon data-key="Numpad0" data-paw="0" data-x="77.89" data-y="161.95" fill="#ccd2ce" points="82.14,163.57 73.41,163.53 73.68,160.33 82.33,160.36" />
+    <polygon data-key="NumpadDecimal" data-paw="0" data-x="70.84" data-y="161.92" fill="#ccd2ce" points="72.71,163.53 68.69,163.51 69.00,160.30 72.97,160.32" />
+    <g data-part="legends" fill="#39454b" font-family="sans-serif" font-size="2.5" text-anchor="middle" dominant-baseline="central">
+      <text transform="matrix(-0.859 -0.004 -0.152 -0.820 172.30 177.44)">`</text>
+      <text transform="matrix(-0.859 -0.004 -0.141 -0.820 167.41 177.41)">1</text>
+      <text transform="matrix(-0.859 -0.004 -0.130 -0.820 162.51 177.39)">2</text>
+      <text transform="matrix(-0.859 -0.004 -0.119 -0.820 157.62 177.37)">3</text>
+      <text transform="matrix(-0.859 -0.004 -0.109 -0.820 152.72 177.35)">4</text>
+      <text transform="matrix(-0.859 -0.004 -0.098 -0.820 147.82 177.33)">5</text>
+      <text transform="matrix(-0.859 -0.004 -0.087 -0.820 142.93 177.31)">6</text>
+      <text transform="matrix(-0.859 -0.004 -0.077 -0.820 138.03 177.29)">7</text>
+      <text transform="matrix(-0.859 -0.004 -0.066 -0.820 133.14 177.27)">8</text>
+      <text transform="matrix(-0.859 -0.004 -0.055 -0.820 128.24 177.25)">9</text>
+      <text transform="matrix(-0.859 -0.004 -0.045 -0.820 123.35 177.23)">0</text>
+      <text transform="matrix(-0.859 -0.004 -0.034 -0.820 118.45 177.21)">-</text>
+      <text transform="matrix(-0.859 -0.004 -0.023 -0.820 113.56 177.19)">=</text>
+      <text transform="matrix(-0.859 -0.004 -0.007 -0.820 106.21 177.16)">bk</text>
+      <text transform="matrix(-0.850 -0.004 -0.149 -0.820 170.39 173.66)" textLength="6.0" lengthAdjust="spacingAndGlyphs">tab</text>
+      <text transform="matrix(-0.850 -0.004 -0.135 -0.820 164.34 173.63)">Q</text>
+      <text transform="matrix(-0.850 -0.004 -0.125 -0.820 159.49 173.61)">W</text>
+      <text transform="matrix(-0.850 -0.004 -0.114 -0.820 154.64 173.59)">E</text>
+      <text transform="matrix(-0.850 -0.004 -0.103 -0.820 149.80 173.57)">R</text>
+      <text transform="matrix(-0.850 -0.004 -0.093 -0.820 144.95 173.55)">T</text>
+      <text transform="matrix(-0.850 -0.004 -0.082 -0.820 140.10 173.53)">Y</text>
+      <text transform="matrix(-0.850 -0.004 -0.071 -0.820 135.26 173.51)">U</text>
+      <text transform="matrix(-0.850 -0.004 -0.061 -0.820 130.41 173.49)">I</text>
+      <text transform="matrix(-0.850 -0.004 -0.050 -0.820 125.57 173.47)">O</text>
+      <text transform="matrix(-0.850 -0.004 -0.039 -0.820 120.72 173.45)">P</text>
+      <text transform="matrix(-0.850 -0.004 -0.029 -0.820 115.87 173.43)">[</text>
+      <text transform="matrix(-0.850 -0.004 -0.018 -0.820 111.03 173.41)">]</text>
+      <text transform="matrix(-0.842 -0.004 -0.148 -0.820 169.11 169.88)" textLength="7.0" lengthAdjust="spacingAndGlyphs">cap</text>
+      <text transform="matrix(-0.842 -0.004 -0.133 -0.820 162.51 169.86)">A</text>
+      <text transform="matrix(-0.842 -0.004 -0.122 -0.820 157.72 169.83)">S</text>
+      <text transform="matrix(-0.842 -0.004 -0.111 -0.820 152.92 169.81)">D</text>
+      <text transform="matrix(-0.842 -0.004 -0.101 -0.820 148.12 169.79)">F</text>
+      <text transform="matrix(-0.842 -0.004 -0.090 -0.820 143.32 169.77)">G</text>
+      <text transform="matrix(-0.842 -0.004 -0.079 -0.820 138.53 169.75)">H</text>
+      <text transform="matrix(-0.842 -0.004 -0.069 -0.820 133.73 169.73)">J</text>
+      <text transform="matrix(-0.842 -0.004 -0.058 -0.820 128.93 169.71)">K</text>
+      <text transform="matrix(-0.842 -0.004 -0.047 -0.820 124.14 169.69)">L</text>
+      <text transform="matrix(-0.842 -0.004 -0.037 -0.820 119.34 169.67)">;</text>
+      <text transform="matrix(-0.842 -0.004 -0.026 -0.820 114.54 169.65)">'</text>
+      <text transform="matrix(-0.842 -0.004 -0.015 -0.820 109.75 169.63)">\</text>
+      <text transform="matrix(-0.846 -0.004 -0.003 -0.820 104.36 171.49)" textLength="6.0" lengthAdjust="spacingAndGlyphs">ret</text>
+      <text transform="matrix(-0.833 -0.004 -0.150 -0.820 169.62 166.12)">sh</text>
+      <text transform="matrix(-0.833 -0.004 -0.138 -0.820 164.28 166.09)">&lt;</text>
+      <text transform="matrix(-0.833 -0.004 -0.127 -0.820 159.53 166.07)">Z</text>
+      <text transform="matrix(-0.833 -0.004 -0.117 -0.820 154.78 166.05)">X</text>
+      <text transform="matrix(-0.833 -0.004 -0.106 -0.820 150.03 166.03)">C</text>
+      <text transform="matrix(-0.833 -0.004 -0.095 -0.820 145.28 166.01)">V</text>
+      <text transform="matrix(-0.833 -0.004 -0.085 -0.820 140.54 165.99)">B</text>
+      <text transform="matrix(-0.833 -0.004 -0.074 -0.820 135.79 165.97)">N</text>
+      <text transform="matrix(-0.833 -0.004 -0.063 -0.820 131.04 165.95)">M</text>
+      <text transform="matrix(-0.833 -0.004 -0.053 -0.820 126.29 165.93)">,</text>
+      <text transform="matrix(-0.833 -0.004 -0.042 -0.820 121.55 165.91)">.</text>
+      <text transform="matrix(-0.833 -0.004 -0.031 -0.820 116.80 165.89)">/</text>
+      <text transform="matrix(-0.833 -0.004 -0.011 -0.820 107.90 165.85)">sh</text>
+      <text transform="matrix(-0.824 -0.004 -0.150 -0.820 168.93 162.34)" textLength="5.0" lengthAdjust="spacingAndGlyphs">ctrl</text>
+      <text transform="matrix(-0.824 -0.004 -0.137 -0.820 163.05 162.32)" textLength="5.0" lengthAdjust="spacingAndGlyphs">sys</text>
+      <text transform="matrix(-0.824 -0.004 -0.123 -0.820 157.18 162.29)" textLength="5.0" lengthAdjust="spacingAndGlyphs">alt</text>
+      <text transform="matrix(-0.824 -0.004 -0.043 -0.820 121.94 162.14)" textLength="5.0" lengthAdjust="spacingAndGlyphs">alt</text>
+      <text transform="matrix(-0.824 -0.004 -0.030 -0.820 116.07 162.11)" textLength="5.0" lengthAdjust="spacingAndGlyphs">sys</text>
+      <text transform="matrix(-0.824 -0.004 -0.016 -0.820 110.19 162.09)" textLength="5.0" lengthAdjust="spacingAndGlyphs">menu</text>
+      <text transform="matrix(-0.824 -0.004 -0.003 -0.820 104.32 162.06)" textLength="5.0" lengthAdjust="spacingAndGlyphs">ctrl</text>
+      <text transform="matrix(-0.871 -0.004 -0.152 -0.820 173.28 182.72)" textLength="4.0" lengthAdjust="spacingAndGlyphs">esc</text>
+      <text transform="matrix(-0.871 -0.004 -0.130 -0.820 163.35 182.68)">F1</text>
+      <text transform="matrix(-0.871 -0.004 -0.119 -0.820 158.38 182.65)">F2</text>
+      <text transform="matrix(-0.871 -0.004 -0.109 -0.820 153.42 182.63)">F3</text>
+      <text transform="matrix(-0.871 -0.004 -0.098 -0.820 148.46 182.61)">F4</text>
+      <text transform="matrix(-0.871 -0.004 -0.082 -0.820 141.01 182.58)">F5</text>
+      <text transform="matrix(-0.871 -0.004 -0.071 -0.820 136.05 182.56)">F6</text>
+      <text transform="matrix(-0.871 -0.004 -0.061 -0.820 131.08 182.54)">F7</text>
+      <text transform="matrix(-0.871 -0.004 -0.050 -0.820 126.12 182.52)">F8</text>
+      <text transform="matrix(-0.871 -0.004 -0.034 -0.820 118.67 182.49)">F9</text>
+      <text transform="matrix(-0.871 -0.004 -0.023 -0.820 113.71 182.47)" textLength="4.0" lengthAdjust="spacingAndGlyphs">F10</text>
+      <text transform="matrix(-0.871 -0.004 -0.012 -0.820 108.74 182.45)" textLength="4.0" lengthAdjust="spacingAndGlyphs">F11</text>
+      <text transform="matrix(-0.871 -0.004 -0.002 -0.820 103.78 182.43)" textLength="4.0" lengthAdjust="spacingAndGlyphs">F12</text>
+      <text transform="matrix(-0.871 -0.004 0.014 -0.820 96.33 182.40)" textLength="4.0" lengthAdjust="spacingAndGlyphs">prt</text>
+      <text transform="matrix(-0.871 -0.004 0.025 -0.820 91.37 182.38)" textLength="4.0" lengthAdjust="spacingAndGlyphs">scr</text>
+      <text transform="matrix(-0.871 -0.004 0.036 -0.820 86.40 182.36)" textLength="4.0" lengthAdjust="spacingAndGlyphs">brk</text>
+      <text transform="matrix(-0.859 -0.004 0.014 -0.820 96.42 177.12)" textLength="4.0" lengthAdjust="spacingAndGlyphs">ins</text>
+      <text transform="matrix(-0.859 -0.004 0.025 -0.820 91.53 177.10)">hm</text>
+      <text transform="matrix(-0.859 -0.004 0.036 -0.820 86.63 177.08)">pu</text>
+      <text transform="matrix(-0.850 -0.004 0.014 -0.820 96.49 173.35)" textLength="4.0" lengthAdjust="spacingAndGlyphs">del</text>
+      <text transform="matrix(-0.850 -0.004 0.025 -0.820 91.64 173.32)" textLength="4.0" lengthAdjust="spacingAndGlyphs">end</text>
+      <text transform="matrix(-0.850 -0.004 0.036 -0.820 86.80 173.30)">pd</text>
+      <text transform="matrix(-0.824 -0.004 0.014 -0.820 96.69 162.03)">&lt;</text>
+      <text transform="matrix(-0.824 -0.004 0.025 -0.820 91.99 162.01)">v</text>
+      <text transform="matrix(-0.824 -0.004 0.036 -0.820 87.29 161.99)">&gt;</text>
+      <text transform="matrix(-0.833 -0.004 0.025 -0.820 91.87 165.78)">^</text>
+      <text transform="matrix(-0.859 -0.004 0.052 -0.820 79.29 177.05)" textLength="4.0" lengthAdjust="spacingAndGlyphs">num</text>
+      <text transform="matrix(-0.859 -0.004 0.062 -0.820 74.39 177.03)">/</text>
+      <text transform="matrix(-0.859 -0.004 0.073 -0.820 69.50 177.00)">*</text>
+      <text transform="matrix(-0.859 -0.004 0.084 -0.820 64.60 176.98)">-</text>
+      <text transform="matrix(-0.850 -0.004 0.052 -0.820 79.53 173.27)">7</text>
+      <text transform="matrix(-0.850 -0.004 0.062 -0.820 74.68 173.25)">8</text>
+      <text transform="matrix(-0.850 -0.004 0.073 -0.820 69.83 173.23)">9</text>
+      <text transform="matrix(-0.842 -0.004 0.052 -0.820 79.76 169.50)">4</text>
+      <text transform="matrix(-0.842 -0.004 0.062 -0.820 74.97 169.48)">5</text>
+      <text transform="matrix(-0.842 -0.004 0.073 -0.820 70.17 169.46)">6</text>
+      <text transform="matrix(-0.833 -0.004 0.052 -0.820 80.00 165.73)">1</text>
+      <text transform="matrix(-0.833 -0.004 0.062 -0.820 75.25 165.71)">2</text>
+      <text transform="matrix(-0.833 -0.004 0.073 -0.820 70.51 165.69)">3</text>
+      <text transform="matrix(-0.846 -0.004 0.084 -0.820 65.18 171.33)">+</text>
+      <text transform="matrix(-0.829 -0.004 0.084 -0.820 65.95 163.78)" textLength="4.0" lengthAdjust="spacingAndGlyphs">ret</text>
+      <text transform="matrix(-0.824 -0.004 0.057 -0.820 77.89 161.95)">0</text>
+      <text transform="matrix(-0.824 -0.004 0.073 -0.820 70.84 161.92)">.</text>
+    </g>
+  </g>
+  <g data-part="arm-0">
+    <path stroke-width="9" stroke-linecap="round" d="M91 117 Q88 139 91.0 154.0" stroke="#282b2d" />
+    <g data-part="paw" transform="translate(91.0 154.0)">
+      <path d="M-4.8 -2 C-6.7 -0.2 -6 2.8 -3 3.8 C0 4.8 4.7 4.2 6 2 C7.1 -0.1 4.2 -3.3 1 -3.4 C-1.8 -3.9 -3.7 -3.3 -4.8 -2 Z" fill="#303336" />
+    </g>
+  </g>
+  <g data-part="arm-1">
+    <path stroke-width="9" stroke-linecap="round" d="M115 117 Q112 139 115.0 154.0" stroke="#282b2d" />
+    <g data-part="paw" transform="translate(115.0 154.0)">
+      <path d="M-4.8 -2 C-6.7 -0.2 -6 2.8 -3 3.8 C0 4.8 4.7 4.2 6 2 C7.1 -0.1 4.2 -3.3 1 -3.4 C-1.8 -3.9 -3.7 -3.3 -4.8 -2 Z" fill="#303336" />
+    </g>
+  </g>
+  <g data-part="head">
+    <g data-part="ear-left">
+      <path d="M77 64 C74 57 69 41 72 38 C75 36 86 45 90 53 C89 58 83 62 77 64 Z" fill="#252729" />
+    </g>
+    <g data-part="ear-right">
+      <path d="M117 53 C122 45 132 36 135 39 C137 44 133 58 128 65 C123 61 120 57 117 53 Z" fill="#252729" />
+    </g>
+    <path d="M77 53 C75 48 73 42 74 42 C77 42 82 47 84 51 C82 50 79 51 77 53 Z" fill="#3D393C" data-part="ear-inner-left" />
+    <path d="M123 51 C126 47 130 42 132 42 C133 46 131 51 129 55 C127 52 125 51 123 51 Z" fill="#3D393C" data-part="ear-inner-right" />
+    <path d="M102 49 C88 48 76 54 72 65 C67 75 70 85 79 92 C88 98 97 101 107 99 C120 98 130 92 135 83 C140 73 135 62 128 57 C121 51 111 49 102 49 Z" fill="#252729" data-part="head-shape" />
+    <path d="M65 48 C86 39 117 43 132 61 C135 73 132 83 118 92 C108 99 93 101 80 94 C63 87 55 65 65 48 Z" fill="#2B2E30" data-part="face-volume" style="clip-path:path('M102 49 C88 48 76 54 72 65 C67 75 70 85 79 92 C88 98 97 101 107 99 C120 98 130 92 135 83 C140 73 135 62 128 57 C121 51 111 49 102 49 Z')" />
+    <path d="M99.8 87h2.4l-1.2 1.3Z" fill="#111314" />
+    <g data-part="open-eyes">
+      <g fill="#DCC36E" data-part="eyes">
+        <path d="M78.85 76 C81.81 66.4 92.79 66.4 95.75 76 C92.79 84.1 81.81 84.1 78.85 76 Z" />
+        <path d="M106.25 76 C109.21 66.4 120.19 66.4 123.15 76 C120.19 84.1 109.21 84.1 106.25 76 Z" />
+      </g>
+      <g fill="#111314" data-part="pupils">
+        <path d="M87.3 69 C85 72 85 79 87.3 83 C89.6 79 89.6 72 87.3 69 Z M114.7 69 C112.4 72 112.4 79 114.7 83 C117 79 117 72 114.7 69 Z" />
+      </g>
+    </g>
+    <path d="M79 77 C83 79 92 79 96 77 M106 77 C110 79 119 79 123 77" stroke="#858888" data-part="closed-eyes" opacity="0" />
+    <path d="M78 86 C73 86 69 85 65 84 M78 89 C73 89 69 90 65 91 M124 86 C129 86 133 85 137 84 M124 89 C129 89 133 90 137 91" stroke="#858888" stroke-width="0.65" stroke-linecap="round" data-part="whiskers" />
+  </g>
+</svg>

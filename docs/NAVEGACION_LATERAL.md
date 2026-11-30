@@ -161,3 +161,15 @@ y 62 de móvil aprobadas, con 3 casos de hover omitidos en táctil. Se comprueba
 orden del documento, su expansión y el resaltado del resumen cerrado al llegar
 al footer sin cambios de URL. Capturas nuevas en ES/EN y ambos temas; revisión
 visual de Homelab cerrado al final en escritorio y abierto en móvil.
+
+## Miga
+
+La mascota usa el margen inferior izquierdo cuando cabe y pasa al flujo de la
+página, antes del pie, en pantallas estrechas o bajas. Se puede acariciar con
+clic, toque, Enter o Espacio. El control de movimiento del portafolio también
+controla a Miga. Con movimiento reducido o sin JavaScript queda el dibujo estático.
+
+El SVG y el controlador de `web/src/vendor/miga/` se generan desde el proyecto
+`camilo477/desktop-pet`. Para actualizarlos, ejecuta su
+`scripts/export_web.py` con la ruta a ese directorio como destino. Los archivos
+se sirven desde el propio portafolio. [Versión integrada de Miga](https://github.com/camilo477/desktop-pet/commit/1272151e00500c4e78f82c5f0d9fd77728202129).
