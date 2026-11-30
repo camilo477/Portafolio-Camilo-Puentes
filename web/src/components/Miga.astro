@@ -1,5 +1,6 @@
 ---
 import scene from '../vendor/miga/miga.svg?raw';
+import { copy } from '../lib/i18n';
 import type { Language } from '../lib/routes';
 interface Props {
   lang: Language;
@@ -21,10 +22,12 @@ const releases = 'https://github.com/camilo477/desktop-pet/releases';
   <a
     class="miga-download"
     href={releases}
+    target="_blank"
+    rel="noopener noreferrer"
     data-preview-command={`xdg-open ${releases}`}
   >
     {lang === 'es' ? 'Descargar' : 'Download'}
-    <span class="sr-only"> Miga</span>
+    <span class="sr-only"> Miga, {copy[lang].newTab}</span>
   </a>
 </div>
 

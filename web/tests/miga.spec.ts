@@ -268,7 +268,7 @@ test('Miga types cat cat on hover or focus and can still be petted', async ({
   await expect(output).toHaveText('cd ~');
 });
 
-test('Miga has a localized GitHub download underneath the artwork without JavaScript', async ({
+test('Miga opens its localized download in a new tab without JavaScript', async ({
   browser,
   baseURL,
   isMobile,
@@ -281,7 +281,7 @@ test('Miga has a localized GitHub download underneath the artwork without JavaSc
       : { width: 1920, height: 900 },
   });
   const releases = 'https://github.com/camilo477/desktop-pet/releases';
-  await page.route(releases, (route) =>
+  await page.context().route(releases, (route) =>
     route.fulfill({
       contentType: 'text/html',
       body: '<title>Releases</title>',
@@ -297,8 +297,7 @@ test('Miga has a localized GitHub download underneath the artwork without JavaSc
       const name = scene.locator('.miga-name');
       const art = scene.locator(':scope > svg');
       const link = scene.getByRole('link', {
-        name: label + ' Miga',
-        exact: true,
+        name: new RegExp('^' + label + ' Miga,'),
       });
       await expect(name).toHaveText('Miga');
       await expect(name).toBeVisible();
@@ -313,8 +312,14 @@ test('Miga has a localized GitHub download underneath the artwork without JavaSc
         linkBox = (await link.boundingBox())!;
       expect(titleBox.y + titleBox.height).toBeLessThanOrEqual(artBox.y);
       expect(artBox.y + artBox.height).toBeLessThanOrEqual(linkBox.y);
-      await link.click();
-      await expect(page).toHaveURL(releases);
+      const originalURL = page.url();
+      const [download] = await Promise.all([
+        page.waitForEvent('popup'),
+        link.click(),
+      ]);
+      await expect(download).toHaveURL(releases);
+      await expect(page).toHaveURL(originalURL);
+      await download.close();
     }
   } finally {
     await page.close();
