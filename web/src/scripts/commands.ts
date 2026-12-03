@@ -104,6 +104,28 @@ export function initializeCommands() {
       });
   }
 
+  function previewCommand(command: string) {
+    window.clearTimeout(restoreTimer);
+    bar.dataset.state = 'preview';
+    label.textContent = copy[lang].command;
+    show(command, true);
+    restoreTimer = window.setTimeout(syncRoute, 2200);
+  }
+
+  document.addEventListener('auxclick', (event) => {
+    if (
+      event.button !== 1 ||
+      event.defaultPrevented ||
+      !(event.target instanceof Element)
+    )
+      return;
+    const link = event.target.closest<HTMLAnchorElement>(
+      'a[href][data-preview-command]',
+    );
+    if (link?.dataset.previewCommand)
+      previewCommand(link.dataset.previewCommand);
+  });
+
   document.addEventListener('click', (event) => {
     if (
       event.button !== 0 ||
@@ -136,12 +158,7 @@ export function initializeCommands() {
       }
     }
 
-    window.clearTimeout(restoreTimer);
-    bar.dataset.state = 'preview';
-    label.textContent = copy[lang].command;
-    show(command, true);
-    // Give local actions (petting Miga, for example) time to be read.
-    restoreTimer = window.setTimeout(syncRoute, 2200);
+    previewCommand(command);
   });
   window.addEventListener('hashchange', syncRoute);
   window.addEventListener('popstate', syncRoute);

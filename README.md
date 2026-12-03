@@ -113,7 +113,9 @@ docs/                    Documentación técnica y verificación de la implement
   `dianimilo`, `nube-camiska`, `convertix` o `portafolio`, e idiomas equivalentes.
 - «Abrir demo» lleva a las URLs reales aprobadas de DianiMilo y Nube Camiska en
   otra pestaña. Convertix es una aplicación de escritorio y enlaza su repositorio.
-- Franja visual: Miga acompaña el tecleo al activar un comando con clic o toque. Los controles también responden a la activación con teclado. Un nuevo clic interrumpe el comando anterior y la navegación es inmediata.
+- Miga acompaña el tecleo de la franja al activar un comando con clic o toque.
+  Al abrir un enlace con la rueda del ratón, el comando se escribe en la pestaña de origen.
+  Los controles también responden a la activación con teclado. Un nuevo clic interrumpe el comando anterior y la navegación es inmediata.
 - Temas claro/oscuro, preferencia persistente y esquema inicial del sistema.
 - Movimiento reducido y control adicional para desactivar efectos.
 - Galerías y vídeos preparados; sin archivos se omite la sección multimedia.

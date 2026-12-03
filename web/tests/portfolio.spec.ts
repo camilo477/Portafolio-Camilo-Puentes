@@ -201,6 +201,24 @@ test('project titles navigate with click or touch and preserve language and hist
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
 });
 
+test('middle-click opens the project in a new tab and types its command in the original tab', async ({
+  page,
+  context,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'A middle mouse button is a desktop interaction.');
+  const arrow = page.locator('#dianimilo .project-page-link [aria-hidden]');
+  const [project] = await Promise.all([
+    context.waitForEvent('page'),
+    arrow.click({ button: 'middle' }),
+  ]);
+  await expect(project).toHaveURL('/es/proyectos/dianimilo/');
+  await expect(page).toHaveURL('/es/');
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText('cd ~');
+  await project.close();
+});
+
 test('project content stays visible when following section anchors and browser history', async ({
   page,
 }) => {
