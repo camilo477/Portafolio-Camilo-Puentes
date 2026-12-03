@@ -75,6 +75,38 @@ test('fresh home starts at the top and portfolio back returns to the introductio
   }
 });
 
+test('both Go back links type the restored section command after returning through history', async ({
+  page,
+  isMobile,
+}) => {
+  await page.addInitScript(() => {
+    window.addEventListener('portfolio:commandtyping', (event) => {
+      const chunk = (event as CustomEvent<string>).detail;
+      const state = document.body.dataset;
+      state.typed = chunk ? (state.typed ?? '') + chunk : '';
+    });
+  });
+  for (const lang of ['en', 'es']) {
+    const source = lang === 'en' ? '/en/#projects' : '/es/#proyectos';
+    await page.goto(source);
+    await page.locator('#dianimilo .project-title a').click();
+    await expect(page).toHaveURL(path(lang, 'dianimilo'));
+    const links = page.getByRole('link', {
+      name: lang === 'en' ? 'Go back' : 'Volver',
+      exact: true,
+    });
+    const back = lang === 'en' ? links.first() : links.last();
+    if (isMobile) await back.tap();
+    else await back.press('Enter');
+    await expect(page).toHaveURL(source);
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-typed',
+      'ls ~/proyectos',
+    );
+    await expect(command(page)).toHaveText('ls ~/proyectos');
+  }
+});
+
 test('direct project access falls back to the top of the home page', async ({
   page,
 }) => {

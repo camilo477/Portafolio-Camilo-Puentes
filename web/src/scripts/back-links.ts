@@ -4,6 +4,7 @@ import {
   routeFromHash,
   type Language,
 } from '../lib/routes';
+import { rememberCommandNavigation } from './commands';
 
 export function initializeBackLinks() {
   if (!document.referrer || history.length < 2) return;
@@ -30,6 +31,8 @@ export function initializeBackLinks() {
         )
           return;
         event.preventDefault();
+        // History restores the actual entry, including fragments omitted by the referrer.
+        rememberCommandNavigation('back');
         history.back();
       });
     });

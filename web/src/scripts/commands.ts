@@ -9,6 +9,16 @@ import {
 } from '../lib/routes';
 import { copy } from '../lib/i18n';
 
+const arrivalKey = 'portfolio-command-destination';
+
+export function rememberCommandNavigation(destination: string) {
+  try {
+    sessionStorage.setItem(arrivalKey, destination);
+  } catch {
+    /* Navigation still works when storage is unavailable. */
+  }
+}
+
 export function initializeCommands() {
   const output = document.querySelector<HTMLElement>('[data-command]')!;
   const bar = document.querySelector<HTMLElement>('[data-command-bar]')!;
@@ -18,7 +28,6 @@ export function initializeCommands() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let typingFrame = 0;
   let restoreTimer = 0;
-  const arrivalKey = 'portfolio-command-destination';
   let targetCommand = '';
   const activeRoute = (): RouteId => {
     if (route !== 'home') return route;
@@ -112,6 +121,22 @@ export function initializeCommands() {
     restoreTimer = window.setTimeout(syncRoute, 2200);
   }
 
+  function syncArrival(navigation: NavigationTimingType) {
+    syncRoute();
+    try {
+      const destination = sessionStorage.getItem(arrivalKey);
+      sessionStorage.removeItem(arrivalKey);
+      if (
+        (navigation === 'navigate' && destination === location.href) ||
+        (navigation === 'back_forward' && destination === 'back')
+      ) {
+        show(commands[activeRoute()], true);
+      }
+    } catch {
+      /* The current route is already visible. */
+    }
+  }
+
   document.addEventListener('auxclick', (event) => {
     if (
       event.button !== 1 ||
@@ -153,23 +178,19 @@ export function initializeCommands() {
       target.origin === location.origin &&
       target.pathname !== location.pathname
     ) {
-      try {
-        sessionStorage.setItem(arrivalKey, target.href);
-      } catch {
-        /* Native navigation still works with storage disabled. */
-      }
+      rememberCommandNavigation(target.href);
     }
 
     previewCommand(command);
   });
   window.addEventListener('hashchange', syncRoute);
-  window.addEventListener('popstate', syncRoute);
+  window.addEventListener('popstate', () => syncArrival('back_forward'));
   window.addEventListener('portfolio:locationchange', syncRoute);
   window.addEventListener('portfolio:indexnavigate', syncRoute);
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       targetCommand = '';
-      syncRoute();
+      syncArrival('back_forward');
     }
   });
   window.addEventListener('pagehide', () => {
@@ -179,17 +200,8 @@ export function initializeCommands() {
   window.addEventListener('portfolio:motionchange', () =>
     show(targetCommand, false),
   );
-  syncRoute();
-  try {
-    const destination = sessionStorage.getItem(arrivalKey);
-    sessionStorage.removeItem(arrivalKey);
-    const [navigation] = performance.getEntriesByType(
-      'navigation',
-    ) as PerformanceNavigationTiming[];
-    if (destination === location.href && navigation?.type === 'navigate') {
-      show(commands[activeRoute()], true);
-    }
-  } catch {
-    /* The route is already visible when storage is unavailable. */
-  }
+  const [navigation] = performance.getEntriesByType(
+    'navigation',
+  ) as PerformanceNavigationTiming[];
+  syncArrival(navigation?.type ?? 'navigate');
 }
