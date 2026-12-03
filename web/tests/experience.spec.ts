@@ -94,8 +94,9 @@ for (const lang of ['es', 'en'] as const) {
     expect(
       await link.evaluate((element) => getComputedStyle(element).outlineStyle),
     ).not.toBe('none');
-    await expect(command(page)).toHaveText('cat ~/experiencia.md');
+    await expect(command(page)).toHaveText('cd ~');
     await page.keyboard.press('Enter');
+    await expect(command(page)).toHaveText('cat ~/experiencia.md');
     await expect(page).toHaveURL(path);
     await expectAnchorVisible(page);
     await page.locator('[data-theme-toggle]').click();
@@ -147,7 +148,7 @@ for (const lang of ['es', 'en'] as const) {
   }
 }
 
-test('wide index includes experience in order and supports keyboard command preview', async ({
+test('wide index includes experience in order and supports keyboard activation', async ({
   page,
   isMobile,
 }) => {
@@ -169,8 +170,9 @@ test('wide index includes experience in order and supports keyboard command prev
   });
   await expect(experience.locator('.index-number')).toHaveText('03');
   await experience.focus();
-  await expect(command(page)).toHaveText('cat ~/experiencia.md');
+  await expect(command(page)).toHaveText('cd ~');
   await page.keyboard.press('Enter');
+  await expect(command(page)).toHaveText('cat ~/experiencia.md');
   await expect(page).toHaveURL('/en/#experience');
   await expect(experience).toHaveAttribute('aria-current', 'location');
   await expectAnchorVisible(page);

@@ -87,21 +87,18 @@ test('inventory includes supplied additions without invented proficiency ratings
   ).toHaveCount(0);
 });
 
-test('hover cancels rapid technology previews and returns to the active section', async ({
+test('rapid clicks replace the technology command before restoring the active section', async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, 'Touch does not depend on hover.');
   await page.goto('/es/#tecnologias');
   await tech(page, 'python').hover();
-  await expect(command(page)).toHaveText('python3 --version');
-  await tech(page, 'java').hover();
-  await tech(page, 'typescript').hover();
-  await tech(page, 'python').hover();
-  await expect(command(page)).toHaveText('python3 --version');
-  await page.mouse.move(0, 0);
   await expect(command(page)).toHaveText(stackCommand);
-  await page.waitForTimeout(250);
+  await tech(page, 'java').click();
+  await tech(page, 'typescript').click();
+  await tech(page, 'python').click();
+  await expect(command(page)).toHaveText('python3 --version');
   await expect(command(page)).toHaveText(stackCommand);
   await expect(page).toHaveURL('/es/#tecnologias');
 });
@@ -219,7 +216,7 @@ test('reduced motion, touch pointers and blur never leave partial commands', asy
   await page.waitForTimeout(220);
   await expect(command(page)).toHaveText(stackCommand);
   await page.locator('#dianimilo .project-title a').focus();
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText(stackCommand);
   const values = await page.evaluate(async () => {
     const output = document.querySelector('[data-command]')!;
     const recorded: string[] = [];
@@ -227,14 +224,15 @@ test('reduced motion, touch pointers and blur never leave partial commands', asy
       recorded.push(output.textContent ?? ''),
     );
     observer.observe(output, { childList: true });
-    document.querySelector<HTMLElement>('.stack-inventory > summary')!.focus();
+    document.querySelector<HTMLElement>('[data-technology="python"]')!.click();
     await new Promise((resolve) => setTimeout(resolve, 240));
     observer.disconnect();
     return recorded;
   });
   expect(values.length).toBeGreaterThan(0);
-  expect(values.every((value) => value === stackCommand)).toBe(true);
+  expect(values.every((value) => value === 'python3 --version')).toBe(true);
   await page.getByRole('button', { name: /tema/ }).focus();
+  await expect(command(page)).toHaveText('python3 --version');
   await expect(command(page)).toHaveText(stackCommand);
 });
 

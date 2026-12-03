@@ -11,7 +11,7 @@ features:
   - Resúmenes de proyectos siempre visibles en la portada y casos técnicos con URL propia.
   - Navegación en español e inglés que conserva el proyecto o la sección al cambiar de idioma.
   - Temas claro y oscuro con preferencia persistente y elección inicial según el sistema.
-  - Franja inferior que previsualiza comandos al pasar el cursor o enfocar un enlace y recupera la ruta activa al salir.
+  - Al activar un enlace, Miga acompaña con las patas el comando que se escribe en la barra inferior.
   - Inventario de tecnologías por categorías y una sección Homelab desplegable en la misma página.
   - Índice contextual de lectura en escritorio y enlaces a repositorios, demos y perfiles profesionales.
 decisions:

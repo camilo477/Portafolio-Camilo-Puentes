@@ -11,7 +11,7 @@ features:
   - Project descriptions always visible on the home page and technical case studies with their own URLs.
   - English and Spanish navigation that preserves the project or section when switching languages.
   - Light and dark themes with a saved preference and an initial choice based on the system setting.
-  - A bottom bar that previews commands on hover or focus and restores the current route when leaving a link.
+  - When you activate a link, Miga taps the keys as the bottom bar types out the command.
   - A categorized technology inventory and a Homelab section that expands on the same page.
   - A contextual reading index on desktop and links to repositories, demos and professional profiles.
 decisions:

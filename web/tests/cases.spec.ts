@@ -337,7 +337,7 @@ test('case commands revert to the actual page and reduced motion leaves no typin
   await page.goto(path('es', 'dianimilo'));
   const back = page.locator('.back-link').first();
   await back.focus();
-  await expect(command(page)).toHaveText('cd ~');
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   await page.locator('[data-language="en"]').focus();
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   if (!isMobile) {
@@ -348,20 +348,9 @@ test('case commands revert to the actual page and reduced motion leaves no typin
     await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const values = await page.evaluate(async () => {
-    const changes: string[] = [];
-    const output = document.querySelector('[data-command]')!;
-    const observer = new MutationObserver(() =>
-      changes.push(output.textContent ?? ''),
-    );
-    observer.observe(output, { childList: true });
-    document.querySelector<HTMLElement>('.back-link')!.focus();
-    await new Promise((resolve) => setTimeout(resolve, 260));
-    observer.disconnect();
-    return changes;
-  });
-  expect(values.length).toBeGreaterThan(0);
-  expect(values.every((value) => value === 'cd ~')).toBe(true);
+  await back.click();
+  await expect(page).toHaveURL('/es/');
+  await expect(command(page)).toHaveText('cd ~');
   await page.goto(`${path('es', 'dianimilo')}#architecture-heading`);
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   expect(

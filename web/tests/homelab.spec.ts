@@ -118,19 +118,19 @@ test('native disclosure works without JavaScript and old URLs resolve to the hom
   await context.close();
 });
 
-test('Homelab command previews restore, reduced motion is immediate and opening does not overflow', async ({
+test('Hover and focus preserve the active route, reduced motion is immediate and opening does not overflow', async ({
   page,
   isMobile,
 }) => {
   await page.goto('/es/');
   const summary = page.locator('#homelab > summary');
   await summary.focus();
-  await expect(page.locator('[data-command]')).toHaveText('cd ~/homelab');
+  await expect(page.locator('[data-command]')).toHaveText('cd ~');
   await page.locator('[data-theme-toggle]').focus();
   await expect(page.locator('[data-command]')).toHaveText('cd ~');
   if (!isMobile) {
     await summary.hover();
-    await expect(page.locator('[data-command]')).toHaveText('cd ~/homelab');
+    await expect(page.locator('[data-command]')).toHaveText('cd ~');
     await page.mouse.move(0, 0);
     await expect(page.locator('[data-command]')).toHaveText('cd ~');
   }

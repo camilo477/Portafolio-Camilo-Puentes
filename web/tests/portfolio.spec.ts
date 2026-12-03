@@ -62,12 +62,12 @@ test('portfolio overview preserves its translated hash and opens GitHub separate
   const summary = panel(page, 'portafolio').locator('.project-title a');
   if (!isMobile) {
     await summary.hover();
-    await expect(command(page)).toHaveText('cd ~/proyectos/portafolio');
+    await expect(command(page)).toHaveText('cd ~');
     await page.mouse.move(0, 0);
     await expect(command(page)).toHaveText('cd ~');
   }
   await summary.focus();
-  await expect(command(page)).toHaveText('cd ~/proyectos/portafolio');
+  await expect(command(page)).toHaveText('cd ~');
   await page.goto('/es/#portafolio');
   await expect(page).toHaveURL('/es/#portafolio');
   await expect(
@@ -109,27 +109,24 @@ test('portfolio overview preserves its translated hash and opens GitHub separate
   await popup.close();
 });
 
-test('hover previews, cancels rapid changes, and restores the active path', async ({
-  page,
-  isMobile,
-}) => {
+test('rapid hovering keeps the active command', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Touch navigation is tested separately.');
   await diani(page).hover();
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText('cd ~');
   await expect(page).toHaveURL('/es/');
   await nube(page).hover();
   await convertix(page).hover();
   await nube(page).hover();
   await diani(page).hover();
   await nube(page).hover();
-  await expect(command(page)).toHaveText('cd ~/proyectos/nube-camiska');
+  await expect(command(page)).toHaveText('cd ~');
   await page.mouse.move(0, 0);
   await expect(command(page)).toHaveText('cd ~');
   await page.waitForTimeout(300);
   await expect(command(page)).toHaveText('cd ~');
 });
 
-test('keyboard focus previews and Enter follows the project title link', async ({
+test('keyboard focus keeps the active command and Enter opens the project', async ({
   page,
 }) => {
   await page.keyboard.press('Tab');
@@ -146,7 +143,7 @@ test('keyboard focus previews and Enter follows the project title link', async (
   )
     await page.keyboard.press('Tab');
   await expect(diani(page)).toBeFocused();
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText('cd ~');
   expect(
     await diani(page).evaluate((el) => getComputedStyle(el).outlineStyle),
   ).not.toBe('none');
@@ -159,11 +156,11 @@ test('keyboard focus previews and Enter follows the project title link', async (
   ).toBeVisible();
 });
 
-test('blur restores the path without stealing focus', async ({ page }) => {
+test('focus changes leave the active path in place', async ({ page }) => {
   await diani(page).focus();
   // Layout/scroll hit-testing must not replace keyboard focus with a stale hover.
   await nube(page).dispatchEvent('pointerenter', { pointerType: 'mouse' });
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText('cd ~');
   await page.getByRole('button', { name: /tema/ }).focus();
   await expect(command(page)).toHaveText('cd ~');
   await expect(page.getByRole('button', { name: /tema/ })).toBeFocused();
@@ -173,10 +170,23 @@ test('project titles navigate with click or touch and preserve language and hist
   page,
   isMobile,
 }) => {
+  // Observe the destination document so a full page load cannot hide lost keystrokes.
+  await page.addInitScript(() => {
+    window.addEventListener('portfolio:commandtyping', (event) => {
+      const text = (event as CustomEvent<string>).detail;
+      if (text)
+        document.body.dataset.typed =
+          (document.body.dataset.typed ?? '') + text;
+    });
+  });
   if (isMobile) await diani(page).tap();
   else await diani(page).click();
   await expect(page).toHaveURL('/es/proyectos/dianimilo/');
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(page.locator('body')).toHaveAttribute(
+    'data-typed',
+    'cd ~/proyectos/dianimilo',
+  );
   await page.getByRole('link', { name: 'EN — English', exact: true }).click();
   await expect(page).toHaveURL('/en/projects/dianimilo/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('DianiMilo');
@@ -213,14 +223,14 @@ test('project content stays visible when following section anchors and browser h
   ).toHaveCount(0);
 });
 
-test('hovering another project restores the active anchor on leave', async ({
+test('hovering another project keeps the active anchor command', async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, 'Hover is not available on touch devices.');
   await page.goto('/es/#dianimilo');
   await convertix(page).hover();
-  await expect(command(page)).toHaveText('cd ~/proyectos/convertix');
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   await page.mouse.move(0, 0);
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   await expect(
@@ -252,7 +262,7 @@ test('project section and language switch preserve the active anchor', async ({
   await expect(page).toHaveURL('/es/#proyectos');
   await expect(command(page)).toHaveText('ls ~/proyectos');
   await diani(page).focus();
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await expect(command(page)).toHaveText('ls ~/proyectos');
   await page.getByRole('link', { name: 'EN — English', exact: true }).focus();
   await expect(command(page)).toHaveText('ls ~/proyectos');
   await page.keyboard.press('Enter');
@@ -292,15 +302,13 @@ test('reduced motion writes only the complete command', async ({ page }) => {
       values.push(output.textContent ?? ''),
     );
     observer.observe(output, { childList: true });
-    document.querySelector<HTMLElement>('#dianimilo .project-title a')!.focus();
+    document.querySelector<HTMLElement>('[data-technology="python"]')!.click();
     await new Promise((resolve) => setTimeout(resolve, 280));
     observer.disconnect();
     return values;
   });
   expect(frames.length).toBeGreaterThan(0);
-  expect(frames.every((value) => value === 'cd ~/proyectos/dianimilo')).toBe(
-    true,
-  );
+  expect(frames.every((value) => value === 'python3 --version')).toBe(true);
   await expect(
     page.getByRole('checkbox', { name: 'Animar comandos' }),
   ).toBeDisabled();
@@ -311,8 +319,8 @@ test('optional motion preference persists and cancels typing', async ({
 }) => {
   await page.getByRole('checkbox', { name: 'Animar comandos' }).uncheck();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
-  await diani(page).focus();
-  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
+  await page.locator('[data-technology="python"]').first().click();
+  await expect(command(page)).toHaveText('python3 --version');
   await page.reload();
   await expect(
     page.getByRole('checkbox', { name: 'Animar comandos' }),

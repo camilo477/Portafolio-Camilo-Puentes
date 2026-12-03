@@ -113,7 +113,7 @@ test('sidebars use spare margins, disappear on smaller screens and keep the read
   await expect(page.locator('.intro-github')).toContainText('Mi GitHub');
 });
 
-test('professional links have real destinations, accessible tooltips and Linux previews', async ({
+test('professional links have real destinations, accessible tooltips and a stable route on focus', async ({
   page,
   isMobile,
 }) => {
@@ -132,9 +132,7 @@ test('professional links have real destinations, accessible tooltips and Linux p
   ).toHaveCount(3);
   await github.focus();
   await expect(page.locator('#rail-github-tip')).toBeVisible();
-  await expect(command(page)).toHaveText(
-    'xdg-open https://github.com/camilo477',
-  );
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   expect(
     await github.evaluate((el) => getComputedStyle(el).outlineStyle),
   ).not.toBe('none');
@@ -143,11 +141,11 @@ test('professional links have real destinations, accessible tooltips and Linux p
   await page.keyboard.press('Tab');
   await expect(linkedInLink).toBeFocused();
   await expect(page.locator('#rail-linkedin-tip')).toBeVisible();
-  await expect(command(page)).toHaveText(`xdg-open ${linkedin}`);
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   await page.keyboard.press('Tab');
   await expect(mail).toBeFocused();
   await expect(page.locator('#rail-email-tip')).toBeVisible();
-  await expect(command(page)).toHaveText(`xdg-email ${email}`);
+  await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   await page.locator('[data-theme-toggle]').focus();
   await expect(command(page)).toHaveText('cd ~/proyectos/dianimilo');
   if (!isMobile) {

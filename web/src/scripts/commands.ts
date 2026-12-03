@@ -15,14 +15,10 @@ export function initializeCommands() {
   const label = document.querySelector<HTMLElement>('[data-command-label]')!;
   const lang = document.documentElement.lang as Language;
   const route = document.body.dataset.route as RouteId;
-  const supportsHover = matchMedia('(hover: hover) and (pointer: fine)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let hovered: HTMLElement | null = null;
-  let focused: HTMLElement | null = null;
-  let source: 'pointer' | 'focus' = 'pointer';
-  let pointerPosition: { x: number; y: number } | null = null;
   let typingFrame = 0;
-  let updateFrame = 0;
+  let restoreTimer = 0;
+  const arrivalKey = 'portfolio-command-destination';
   let targetCommand = '';
   const activeRoute = (): RouteId => {
     if (route !== 'home') return route;
@@ -65,25 +61,11 @@ export function initializeCommands() {
     };
     typingFrame = requestAnimationFrame(type);
   }
-  function update() {
-    const target =
-      source === 'focus' ? (focused ?? hovered) : (hovered ?? focused);
-    const preview = target?.dataset.previewCommand;
-    bar.dataset.state = preview ? 'preview' : 'idle';
-    label.textContent = preview ? copy[lang].preview : copy[lang].route;
-    const next = preview ?? commands[activeRoute()];
-    if (next !== targetCommand) show(next, Boolean(preview));
-  }
-  function scheduleUpdate() {
-    cancelAnimationFrame(updateFrame);
-    // Coalesce adjacent leave/enter and blur/focus events without flashing idle.
-    updateFrame = requestAnimationFrame(update);
-  }
+
   function syncRoute() {
-    hovered = null;
-    focused = null;
-    cancelAnimationFrame(updateFrame);
-    show(commands[activeRoute()], false);
+    window.clearTimeout(restoreTimer);
+    const command = commands[activeRoute()];
+    if (targetCommand !== command) show(command, false);
     bar.dataset.state = 'idle';
     label.textContent = copy[lang].route;
     document
@@ -122,64 +104,73 @@ export function initializeCommands() {
       });
   }
 
-  document
-    .querySelectorAll<HTMLElement>('[data-preview-command]')
-    .forEach((link) => {
-      link.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'mouse' || !supportsHover.matches) return;
-        // Scrolling a focused control into view can move another item under a
-        // stationary pointer. Only actual pointer movement may replace focus.
-        if (source === 'focus') return;
-        hovered = link;
-        source = 'pointer';
-        scheduleUpdate();
-      });
-      link.addEventListener('pointerleave', () => {
-        if (hovered === link) hovered = null;
-        scheduleUpdate();
-      });
-      link.addEventListener('focus', () => {
-        hovered = null;
-        focused = link;
-        source = 'focus';
-        scheduleUpdate();
-      });
-      link.addEventListener('blur', () => {
-        if (focused === link) focused = null;
-        scheduleUpdate();
-      });
-      // Anchors and summaries handle activation natively, independent of this controller.
-    });
-  window.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || !supportsHover.matches) return;
-    const moved =
-      !pointerPosition ||
-      pointerPosition.x !== event.clientX ||
-      pointerPosition.y !== event.clientY;
-    pointerPosition = { x: event.clientX, y: event.clientY };
-    if (!moved) return;
-    source = 'pointer';
-    hovered =
+  document.addEventListener('click', (event) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const target =
       event.target instanceof Element
         ? event.target.closest<HTMLElement>('[data-preview-command]')
         : null;
-    scheduleUpdate();
-  });
-  supportsHover.addEventListener('change', () => {
-    hovered = null;
-    scheduleUpdate();
+    const command = target?.dataset.previewCommand;
+    if (!command) return;
+
+    // The destination document draws the command for a normal page navigation.
+    if (
+      target instanceof HTMLAnchorElement &&
+      !event.defaultPrevented &&
+      !target.target &&
+      !target.hasAttribute('download') &&
+      target.origin === location.origin &&
+      target.pathname !== location.pathname
+    ) {
+      try {
+        sessionStorage.setItem(arrivalKey, target.href);
+      } catch {
+        /* Native navigation still works with storage disabled. */
+      }
+    }
+
+    window.clearTimeout(restoreTimer);
+    bar.dataset.state = 'preview';
+    label.textContent = copy[lang].command;
+    show(command, true);
+    // Give local actions (petting Miga, for example) time to be read.
+    restoreTimer = window.setTimeout(syncRoute, 2200);
   });
   window.addEventListener('hashchange', syncRoute);
   window.addEventListener('popstate', syncRoute);
   window.addEventListener('portfolio:locationchange', syncRoute);
   window.addEventListener('portfolio:indexnavigate', syncRoute);
-  window.addEventListener('pageshow', syncRoute);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      targetCommand = '';
+      syncRoute();
+    }
+  });
   window.addEventListener('pagehide', () => {
     cancelAnimationFrame(typingFrame);
-    cancelAnimationFrame(updateFrame);
+    window.clearTimeout(restoreTimer);
   });
   window.addEventListener('portfolio:motionchange', () =>
     show(targetCommand, false),
   );
   syncRoute();
+  try {
+    const destination = sessionStorage.getItem(arrivalKey);
+    sessionStorage.removeItem(arrivalKey);
+    const [navigation] = performance.getEntriesByType(
+      'navigation',
+    ) as PerformanceNavigationTiming[];
+    if (destination === location.href && navigation?.type === 'navigate') {
+      show(commands[activeRoute()], true);
+    }
+  } catch {
+    /* The route is already visible when storage is unavailable. */
+  }
 }

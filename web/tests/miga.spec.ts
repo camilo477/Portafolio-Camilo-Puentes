@@ -201,7 +201,7 @@ test('native face wash plays during idle time and yields to the keyboard', async
   await page.keyboard.up('s');
 });
 
-test('Miga types along with the command preview and releases its keys on exit', async ({
+test('Miga and the bar start typing on activation and finish after the pointer leaves', async ({
   page,
   isMobile,
 }) => {
@@ -209,9 +209,7 @@ test('Miga types along with the command preview and releases its keys on exit', 
   await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
   await page.goto('/es/');
   const scene = page.locator('[data-miga]');
-  const link = page.locator(
-    '.footer-nav [data-preview-command="ls ~/proyectos"]',
-  );
+  const link = scene.getByRole('button', { name: 'Acariciar a Miga' });
   await link.scrollIntoViewIfNeeded();
   await page.clock.runFor(64);
   await expect(scene.locator('[data-part="live"]')).toHaveAttribute(
@@ -224,19 +222,24 @@ test('Miga types along with the command preview and releases its keys on exit', 
   const resting = await positions();
   if (isMobile) await link.focus();
   else await link.hover();
+  await page.clock.runFor(850);
+  await expect(page.locator('[data-command]')).toHaveText('cd ~');
+  await expect(scene.locator('[data-key][fill="#829294"]')).toHaveCount(0);
+  if (isMobile) await link.tap();
+  else await link.click();
   await page.clock.runFor(80);
   const text = await page.locator('[data-command]').innerText();
-  expect(text.length).toBeLessThan('ls ~/proyectos'.length);
-  expect(text.startsWith('ls')).toBe(true);
+  expect(text.length).toBeLessThan('cat cat'.length);
+  expect('cat cat'.startsWith(text)).toBe(true);
   const down = scene.locator('[data-key][fill="#829294"]');
   expect(await down.count()).toBeGreaterThan(0);
   expect(await positions()).not.toEqual(resting);
-  // Exiting mid-command must preserve any key the visitor is physically holding.
+  // Moving away must let the command finish and preserve physically held keys.
   await page.keyboard.down('l');
   if (isMobile) await link.blur();
   else await page.mouse.move(0, 0);
-  await page.clock.runFor(64);
-  await expect(page.locator('[data-command]')).toHaveText('cd ~');
+  await page.clock.runFor(640);
+  await expect(page.locator('[data-command]')).toHaveText('cat cat');
   await expect(down).toHaveCount(1);
   await expect(down).toHaveAttribute('data-key', 'KeyL');
   await page.keyboard.up('l');
@@ -285,10 +288,11 @@ test('typing leaves the drawn mouse parked until the next pointer gesture', asyn
   await page.clock.runFor(320);
   expect(await position()).not.toBe(parked);
 
-  // Interrupt an in-flight slide with an actual terminal preview.
+  // Interrupt an in-flight slide by activating a command.
   await move(-280);
-  const link = scene.locator('.miga-download');
-  await link.focus();
+  await scene
+    .getByRole('button')
+    .evaluate((button: HTMLButtonElement) => button.click());
   await page.clock.runFor(80);
   const duringCommand = await position();
   await page.clock.runFor(240);
@@ -297,10 +301,7 @@ test('typing leaves the drawn mouse parked until the next pointer gesture', asyn
   expect(await position()).toBe(duringCommand);
 });
 
-test('Miga types cat cat on hover or focus and can still be petted', async ({
-  page,
-  isMobile,
-}) => {
+test('Enter on Miga types cat cat and pets it', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
   await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
   await page.goto('/en/');
@@ -308,8 +309,8 @@ test('Miga types cat cat on hover or focus and can still be petted', async ({
   const output = page.locator('[data-command]');
   await cat.scrollIntoViewIfNeeded();
   await page.clock.runFor(64);
-  if (isMobile) await cat.focus();
-  else await cat.hover();
+  await cat.focus();
+  await page.keyboard.press('Enter');
   await page.clock.runFor(220);
   const partial = await output.innerText();
   expect(partial.length).toBeGreaterThan(0);
@@ -324,9 +325,8 @@ test('Miga types cat cat on hover or focus and can still be petted', async ({
     'data-pose',
     'petted',
   );
-  if (!isMobile) await page.mouse.move(0, 0);
   await cat.blur();
-  await page.clock.runFor(32);
+  await page.clock.runFor(2400);
   await expect(output).toHaveText('cd ~');
 });
 
