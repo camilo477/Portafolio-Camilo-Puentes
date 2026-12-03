@@ -120,8 +120,7 @@ export function initializeSidebars() {
       if (location.href !== link.href) history.pushState(null, '', link.href);
       window.dispatchEvent(new Event('portfolio:indexnavigate'));
     });
-    if (area instanceof HTMLDetailsElement)
-      area.addEventListener('toggle', scheduleObserve);
+    area.addEventListener('toggle', scheduleObserve, true);
   });
   new ResizeObserver(scheduleObserve).observe(header);
   const endObserver = new IntersectionObserver(

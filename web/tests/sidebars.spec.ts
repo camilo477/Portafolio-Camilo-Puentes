@@ -246,6 +246,7 @@ test('reading updates the index without changing the URL or adding history entri
     'technologies-heading',
     'experience-heading',
     'projects-heading',
+    'homelab-heading',
   ]);
   for (const id of ['technologies', 'experience', 'projects', 'home']) {
     await page
@@ -262,7 +263,7 @@ test('reading updates the index without changing the URL or adding history entri
   );
   await page.locator('.site-footer').scrollIntoViewIfNeeded();
   await expect(active(page)).toHaveAttribute('data-index-target', 'homelab');
-  await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+  await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
   await expect(page).toHaveURL('/en/');
   expect(await page.evaluate(() => history.length)).toBe(originalHistory);
 });
@@ -319,7 +320,7 @@ test('index activation respects motion preferences, history, Homelab expansion a
   await homelab.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/en/#homelab');
-  await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+  await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
   await expect(page.locator('#homelab-heading')).toBeInViewport();
   await expect(page.locator('body')).toHaveAttribute(
     'data-last-scroll-behavior',
@@ -332,7 +333,7 @@ test('index activation respects motion preferences, history, Homelab expansion a
   await page.goBack();
   await page.goBack();
   await expect(page).toHaveURL('/en/#technologies');
-  await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+  await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
   await expect(active(page)).toHaveAttribute(
     'data-index-target',
     'technologies',

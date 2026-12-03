@@ -147,25 +147,23 @@
   padding-block: 2.5rem;
   border-top: 1px solid var(--border);
 }
-.homelab-note > summary {
-  list-style: none;
-  cursor: pointer;
-  max-width: 42rem;
-}
-.homelab-note > summary h2 {
+.homelab-note > h2 {
   margin-block: 0.75rem 1rem;
 }
-.homelab-note > summary p {
+.homelab-note > p {
+  max-width: 42rem;
   color: var(--text-muted);
   line-height: 1.8;
 }
-.homelab-note > summary::-webkit-details-marker {
+.homelab-toggle::-webkit-details-marker {
   display: none;
 }
-.homelab-note > summary:hover .homelab-toggle {
+.homelab-toggle:hover {
   color: var(--text);
 }
 .homelab-toggle {
+  list-style: none;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
@@ -178,11 +176,11 @@
 .homelab-mark {
   font: 1.2rem var(--mono);
 }
-.homelab-note[open] .homelab-mark {
+[data-homelab][open] .homelab-mark {
   transform: rotate(45deg);
 }
-.homelab-note:not([open]) .when-open,
-.homelab-note[open] .when-closed {
+[data-homelab]:not([open]) .when-open,
+[data-homelab][open] .when-closed {
   display: none;
 }
 .homelab-content {

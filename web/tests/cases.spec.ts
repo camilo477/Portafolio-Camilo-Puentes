@@ -374,7 +374,7 @@ test('approved experience and Homelab have primary navigation in both languages'
       .getByRole('link', { name: 'Homelab', exact: true })
       .click();
     await expect(page).toHaveURL(`/${lang}/#homelab`);
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect(page.locator('h1')).toContainText('Camilo Alberto');
     await expect(page.locator('#homelab-summary')).toContainText(
       'Raspberry Pi',

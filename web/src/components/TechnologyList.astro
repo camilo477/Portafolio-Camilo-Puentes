@@ -1,6 +1,6 @@
 ---
 import { technologies, type TechnologyId } from '../data/technologies';
-import { commands, type Language } from '../lib/routes';
+import type { Language } from '../lib/routes';
 
 interface Props {
   items: readonly TechnologyId[];
@@ -18,11 +18,7 @@ const { items, lang } = Astro.props;
         : technology.name[lang];
     return (
       <li>
-        <span
-          class="technology-name"
-          data-technology={id}
-          data-preview-command={technology.command ?? commands.technologies}
-        >
+        <span class="technology-name" data-technology={id}>
           {name}
         </span>
       </li>

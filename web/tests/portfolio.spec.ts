@@ -320,13 +320,15 @@ test('reduced motion writes only the complete command', async ({ page }) => {
       values.push(output.textContent ?? ''),
     );
     observer.observe(output, { childList: true });
-    document.querySelector<HTMLElement>('[data-technology="python"]')!.click();
+    document.querySelector<HTMLElement>('.stack-inventory > summary')!.click();
     await new Promise((resolve) => setTimeout(resolve, 280));
     observer.disconnect();
     return values;
   });
   expect(frames.length).toBeGreaterThan(0);
-  expect(frames.every((value) => value === 'python3 --version')).toBe(true);
+  expect(frames.every((value) => value === 'cat ~/skills/stack.yaml')).toBe(
+    true,
+  );
   await expect(
     page.getByRole('checkbox', { name: 'Animar comandos' }),
   ).toBeDisabled();
@@ -337,8 +339,8 @@ test('optional motion preference persists and cancels typing', async ({
 }) => {
   await page.getByRole('checkbox', { name: 'Animar comandos' }).uncheck();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
-  await page.locator('[data-technology="python"]').first().click();
-  await expect(command(page)).toHaveText('python3 --version');
+  await page.locator('.stack-inventory > summary').click();
+  await expect(command(page)).toHaveText('cat ~/skills/stack.yaml');
   await page.reload();
   await expect(
     page.getByRole('checkbox', { name: 'Animar comandos' }),

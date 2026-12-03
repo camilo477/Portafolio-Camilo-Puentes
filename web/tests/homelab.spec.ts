@@ -9,7 +9,7 @@ test('Homelab expands in the same document and closes with focus restored', asyn
     await page.evaluate(() => {
       document.body.dataset.sameDocument = 'yes';
     });
-    const panel = page.locator('#homelab');
+    const panel = page.locator('[data-homelab]');
     const summary = panel.locator(':scope > summary');
     await expect(page.locator('main > :last-child')).toHaveAttribute(
       'id',
@@ -48,11 +48,11 @@ test('hash, language, theme and history preserve Homelab while project text stay
 }) => {
   for (const lang of ['es', 'en']) {
     await page.goto(`/${lang}/#homelab`);
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect
       .poll(
         async () =>
-          (await page.locator('#homelab > summary').boundingBox())!.y -
+          (await page.locator('[data-homelab] > summary').boundingBox())!.y -
           (await page.locator('.site-header').boundingBox())!.height,
       )
       .toBeGreaterThanOrEqual(8);
@@ -61,10 +61,10 @@ test('hash, language, theme and history preserve Homelab while project text stay
     const other = lang === 'es' ? 'en' : 'es';
     await page.locator(`[data-language="${other}"]`).click();
     await expect(page).toHaveURL(`/${other}/#homelab`);
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
     await page.reload();
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect(page.locator('#homelab-heading')).toBeInViewport();
     await page
       .locator('.main-nav')
@@ -73,7 +73,7 @@ test('hash, language, theme and history preserve Homelab while project text stay
         exact: true,
       })
       .click();
-    await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+    await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
     await expect
       .poll(
         async () =>
@@ -86,10 +86,10 @@ test('hash, language, theme and history preserve Homelab while project text stay
       .locator('.main-nav')
       .getByRole('link', { name: 'Homelab', exact: true })
       .click();
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect(page.locator('#dianimilo .project-content')).toBeVisible();
     await page.goBack();
-    await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+    await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
     await expect(page.locator('#dianimilo .project-content')).toBeVisible();
   }
 });
@@ -106,13 +106,13 @@ test('native disclosure works without JavaScript and old URLs resolve to the hom
   for (const lang of ['es', 'en']) {
     await page.goto(`/${lang}/homelab/`);
     await expect(page).toHaveURL(`/${lang}/#homelab`);
-    const summary = page.locator('#homelab > summary');
+    const summary = page.locator('[data-homelab] > summary');
     await summary.focus();
     await page.keyboard.press('Space');
     await expect(page.locator('.homelab-diagram')).toBeVisible();
     await expect(page.locator('[data-homelab-close]')).toBeHidden();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+    await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
     await expect(page.locator('h1')).toContainText('Camilo Alberto');
   }
   await context.close();
@@ -123,7 +123,7 @@ test('Hover and focus preserve the active route, reduced motion is immediate and
   isMobile,
 }) => {
   await page.goto('/es/');
-  const summary = page.locator('#homelab > summary');
+  const summary = page.locator('[data-homelab] > summary');
   await summary.focus();
   await expect(page.locator('[data-command]')).toHaveText('cd ~');
   await page.locator('[data-theme-toggle]').focus();
@@ -138,7 +138,7 @@ test('Hover and focus preserve the active route, reduced motion is immediate and
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/es/#homelab');
-    await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-homelab]')).toHaveAttribute('open', '');
     await expect(page.locator('[data-command]')).toHaveText('cd ~/homelab');
     expect(
       await page.evaluate(

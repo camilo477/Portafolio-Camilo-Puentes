@@ -6,7 +6,7 @@ const { command } = Astro.props;
 const [program, ...args] = command.split(' ');
 ---
 
-<span class="command-heading" data-preview-command={command} aria-hidden="true">
+<span class="command-heading" aria-hidden="true">
   <span class="command-dollar">$</span>{' '}
   <span class="command-program">{program}</span>
   {args.length > 0 && (

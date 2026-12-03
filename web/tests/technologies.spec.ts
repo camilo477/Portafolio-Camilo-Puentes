@@ -87,20 +87,42 @@ test('inventory includes supplied additions without invented proficiency ratings
   ).toHaveCount(0);
 });
 
-test('rapid clicks replace the technology command before restoring the active section', async ({
+test('clicks on text, decorative commands and the background leave Miga and the bar idle', async ({
   page,
   isMobile,
 }) => {
-  test.skip(isMobile, 'Touch does not depend on hover.');
+  await page.goto('/es/');
+  const bar = page.locator('[data-command-bar]');
+  for (const target of [
+    tech(page, 'python'),
+    page.locator('.technologies h2'),
+    page.locator('.technologies .command-program'),
+    page.locator('#dianimilo .project-description'),
+    page.locator('#homelab-summary'),
+  ]) {
+    if (isMobile) await target.tap();
+    else await target.click();
+    expect(await bar.getAttribute('data-state')).toBe('idle');
+  }
+  // The gutter alongside the main column is page background in both layouts.
+  if (isMobile) await page.touchscreen.tap(2, 150);
+  else await page.mouse.click(2, 150);
+  expect(await bar.getAttribute('data-state')).toBe('idle');
+  await expect(command(page)).toHaveText('cd ~');
+  await expect(page).toHaveURL('/es/');
+});
+
+test('rapid clicks on inventory controls replace the command and restore the route', async ({
+  page,
+}) => {
   await page.goto('/es/#tecnologias');
-  await tech(page, 'python').hover();
+  await page.locator('.stack-inventory > summary').click();
+  await group(page, 'languages').locator('summary').click();
+  await group(page, 'frameworks').locator('summary').click();
+  await expect(command(page)).toHaveText(
+    "yq '.frameworks' ~/skills/stack.yaml",
+  );
   await expect(command(page)).toHaveText(stackCommand);
-  await tech(page, 'java').click();
-  await tech(page, 'typescript').click();
-  await tech(page, 'python').click();
-  await expect(command(page)).toHaveText('python3 --version');
-  await expect(command(page)).toHaveText(stackCommand);
-  await expect(page).toHaveURL('/es/#tecnologias');
 });
 
 test('keyboard opens the inventory and skips non-interactive technology names', async ({
@@ -217,6 +239,7 @@ test('reduced motion, touch pointers and blur never leave partial commands', asy
   await expect(command(page)).toHaveText(stackCommand);
   await page.locator('#dianimilo .project-title a').focus();
   await expect(command(page)).toHaveText(stackCommand);
+  await page.locator('.stack-inventory > summary').click();
   const values = await page.evaluate(async () => {
     const output = document.querySelector('[data-command]')!;
     const recorded: string[] = [];
@@ -224,15 +247,21 @@ test('reduced motion, touch pointers and blur never leave partial commands', asy
       recorded.push(output.textContent ?? ''),
     );
     observer.observe(output, { childList: true });
-    document.querySelector<HTMLElement>('[data-technology="python"]')!.click();
+    document
+      .querySelector<HTMLElement>(
+        '[data-technology-group="languages"] > summary',
+      )!
+      .click();
     await new Promise((resolve) => setTimeout(resolve, 240));
     observer.disconnect();
     return recorded;
   });
   expect(values.length).toBeGreaterThan(0);
-  expect(values.every((value) => value === 'python3 --version')).toBe(true);
+  expect(
+    values.every((value) => value === "yq '.languages' ~/skills/stack.yaml"),
+  ).toBe(true);
   await page.getByRole('button', { name: /tema/ }).focus();
-  await expect(command(page)).toHaveText('python3 --version');
+  await expect(command(page)).toHaveText("yq '.languages' ~/skills/stack.yaml");
   await expect(command(page)).toHaveText(stackCommand);
 });
 

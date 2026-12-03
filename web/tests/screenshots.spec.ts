@@ -210,14 +210,17 @@ test('capture real desktop and mobile pages in both themes and languages', async
           });
         }
         await page.goto(`/${lang}/#homelab`);
-        await expect(page.locator('#homelab')).toHaveAttribute('open', '');
+        await expect(page.locator('[data-homelab]')).toHaveAttribute(
+          'open',
+          '',
+        );
         await page.evaluate(() => document.fonts.ready);
         // Record the real navigation viewport before full-page capture can resize
         // Chromium's mobile viewport and affect its scroll anchoring.
         await expect
           .poll(async () => {
             const summary = (await page
-              .locator('#homelab > summary')
+              .locator('[data-homelab] > summary')
               .boundingBox())!;
             const top = await page.evaluate(() =>
               parseFloat(

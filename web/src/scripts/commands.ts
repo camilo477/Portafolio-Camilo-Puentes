@@ -137,7 +137,9 @@ export function initializeCommands() {
       return;
     const target =
       event.target instanceof Element
-        ? event.target.closest<HTMLElement>('[data-preview-command]')
+        ? event.target.closest<HTMLElement>(
+            'a[href], button:enabled, details > summary',
+          )
         : null;
     const command = target?.dataset.previewCommand;
     if (!command) return;

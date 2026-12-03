@@ -77,7 +77,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.area-java')).not.toContainText(
       /learning|aprendizaje/i,
     );
-    await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+    await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
   });
 
   test(`${lang}: footer keyboard navigation, translated anchors, theme and history`, async ({
@@ -210,7 +210,7 @@ test('experience and footer anchors work without JavaScript', async ({
         content.role,
       );
       await expect(page.locator('.experience-contributions li')).toHaveCount(5);
-      await expect(page.locator('#homelab')).not.toHaveAttribute('open');
+      await expect(page.locator('[data-homelab]')).not.toHaveAttribute('open');
     }
   } finally {
     await context.close();

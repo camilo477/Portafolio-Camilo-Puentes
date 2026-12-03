@@ -95,7 +95,7 @@ test('native hashes and Homelab navigation also work without JavaScript', async 
       .getByRole('link', { name: 'Homelab', exact: true })
       .click();
     await expect(page).toHaveURL(`/${lang}/#homelab`);
-    await page.locator('#homelab > summary').click();
+    await page.locator('[data-homelab] > summary').click();
     await expect(page.locator('.homelab-diagram')).toBeVisible();
     await page
       .locator(`[data-language="${lang === 'es' ? 'en' : 'es'}"]`)
@@ -292,7 +292,7 @@ test('visible labels remain part of accessible names for voice navigation', asyn
       page.locator('.professional-footer a[href^="mailto:"]'),
     ).toHaveAccessibleName(/camilopuentes.av@gmail.com/);
     for (const open of [false, true]) {
-      if (open) await page.locator('#homelab > summary').click();
+      if (open) await page.locator('[data-homelab] > summary').click();
       const result = await new AxeBuilder({ page })
         .withRules(['label-content-name-mismatch'])
         .analyze();
